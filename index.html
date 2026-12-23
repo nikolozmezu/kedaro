@@ -9,12 +9,14 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>
-    if (new URLSearchParams(location.search).get('design') === 'modern') {
+    const design = new URLSearchParams(location.search).get('design');
+    if (design === 'modern' || design === 'caps') {
       document.documentElement.classList.add('modern');
+      if (design === 'caps') document.documentElement.classList.add('caps');
     }
   </script>
   <link rel="stylesheet" href="styles.css?v=8">
-  <link rel="stylesheet" href="modern.css?v=9">
+  <link rel="stylesheet" href="modern.css?v=10">
   <script defer src="main.js?v=9"></script>
 </head>
 <body>

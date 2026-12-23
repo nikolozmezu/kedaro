@@ -471,3 +471,34 @@ html.modern[lang=en] { --display: var(--roman); }
   .modern[lang=en] #menu a:not([data-go=contact]) { font-size: 30px; }
   .modern #menu a[data-go=contact] { margin-top: calc((var(--row) - 44px) / 2); min-height: 44px; padding-block: 10px; }
 }
+
+/* Typography preview. Mark GEO CAPS draws level Georgian letters at the
+   original code points, so only English needs a case transformation. */
+.caps[lang=ka] :is(h1,h2,h3) {
+  font-family: Caps, Mark, sans-serif;
+  font-weight: 400;
+}
+.caps[lang=en] :is(h1,h2,h3) { text-transform: uppercase; }
+.caps[lang=en] h1 { font-size: clamp(76px,min(7.3vw,12.6vh),134px); line-height: 1.05; }
+.caps[lang=en] h2 { font-size: clamp(36px,3.6vw,62px); }
+.caps .bar { --logo: clamp(220px,18.5vw,298px); }
+.caps .foot-top .brand { width: min(100%,310px); }
+@media (max-width: 1080px) {
+  .caps .bar { --logo: 232px; }
+  .caps .contact h2 { font-size: min(4vw,36px); }
+}
+@media (max-width: 760px) {
+  .caps .bar { --logo: clamp(154px,49vw,226px); }
+  .caps .foot-top .brand { width: min(100%,240px); }
+  .caps .about-copy h2 { font-size: min(6.65vw,36px); }
+  .caps .contact h2 { font-size: min(7.25vw,36px); }
+  .caps[lang=en] h1 { font-size: min(13.4vw,84px); }
+  .caps[lang=en] h2 { font-size: min(7.35vw,40px); }
+}
+@media (max-width: 359px) {
+  .caps[lang=ka] h1 { font-size: 10.2vw; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .caps .bar { --logo: 186px; }
+  .caps[lang=en] h1 { font-size: 50px; }
+}
