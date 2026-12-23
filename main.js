@@ -161,8 +161,8 @@ hero.addEventListener('pointerup', event => {
   else scheduleSlide();
 });
 
-// Native scroll snapping keeps swipes and trackpads usable between breakpoints.
-document.querySelectorAll('.rail').forEach(rail => {
+// The mobile property list uses native scroll snapping.
+document.querySelectorAll('.properties-grid').forEach(rail => {
   const section = rail.closest('section');
   let target = 0;
   let settling;
@@ -183,6 +183,132 @@ document.querySelectorAll('.rail').forEach(rail => {
   }, {passive: true});
   window.addEventListener('resize', () => { target = rail.scrollLeft; });
 });
+
+function initTeamSlider() {
+  const team = document.getElementById('team');
+  const rail = team.querySelector('.team-grid');
+  const cards = [...rail.children];
+  const play = team.querySelector('.team-play');
+  const count = cards.length;
+  let position = 0;
+  let target = 0;
+  let step, visibleCards, frame, timer, wheelEnd, drag;
+  let visible = false;
+  let hovering = false;
+
+  // Work in card widths. Wrap each portrait while it is outside the viewport.
+  function render(value) {
+    position = value;
+    cards.forEach((card, index) => {
+      const slot = ((index - position + 1) % count + count) % count - 1;
+      card.style.translate = (slot - index) * step + 'px';
+    });
+  }
+  function updateFocus() {
+    const first = Math.round(position);
+    cards.forEach((card, index) => {
+      const slot = ((index - first) % count + count) % count;
+      card.tabIndex = slot < visibleCards ? 0 : -1;
+    });
+  }
+  function measure() {
+    const gap = parseFloat(getComputedStyle(rail).columnGap);
+    step = cards[0].getBoundingClientRect().width + gap;
+    visibleCards = Math.floor((rail.clientWidth + gap + 1) / step);
+    render(position);
+    updateFocus();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!visible || document.hidden || hovering || drag || rail.matches(':focus-within')) return;
+    if (play.getAttribute('aria-pressed') === 'true') {
+      timer = setTimeout(() => slideTo(target + 1, 1050), 4000);
+    }
+  }
+  function slideTo(next, duration) {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    target = next;
+    const from = position;
+    const startTime = performance.now();
+    function tick(now) {
+      const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+      const eased = t * t * (3 - 2 * t);
+      render(from + (target - from) * eased);
+      if (t < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        updateFocus();
+        schedule();
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  rail.classList.add('loop');
+  measure();
+  new ResizeObserver(measure).observe(rail);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25;
+    if (visible) rail.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    schedule();
+  }, {threshold: .25}).observe(rail);
+  document.addEventListener('visibilitychange', schedule);
+  play.addEventListener('click', () => {
+    play.setAttribute('aria-pressed', String(play.getAttribute('aria-pressed') !== 'true'));
+    schedule();
+  });
+  bindControls(team, direction => {
+    clearTimeout(wheelEnd);
+    const focused = cards.indexOf(document.activeElement);
+    if (focused >= 0) cards[(focused + direction + count) % count].focus({preventScroll: true});
+    slideTo(target + direction, 620);
+  });
+  rail.addEventListener('focusin', schedule);
+  rail.addEventListener('focusout', () => queueMicrotask(schedule));
+  rail.addEventListener('pointerenter', event => {
+    hovering = event.pointerType === 'mouse';
+    schedule();
+  });
+  rail.addEventListener('pointerleave', () => {
+    hovering = false;
+    schedule();
+  });
+
+  // Keep vertical page scrolling native and follow a horizontal gesture directly.
+  rail.addEventListener('dragstart', event => event.preventDefault());
+  rail.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (event.pointerType === 'mouse') event.preventDefault();
+    clearTimeout(timer);
+    clearTimeout(wheelEnd);
+    cancelAnimationFrame(frame);
+    drag = {id: event.pointerId, x: event.clientX, from: position};
+    rail.setPointerCapture(event.pointerId);
+  });
+  rail.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    render(drag.from + (drag.x - event.clientX) / step);
+  });
+  rail.addEventListener('lostpointercapture', event => {
+    if (event.pointerId !== drag?.id) return;
+    const shift = position - drag.from;
+    drag = null;
+    const next = Math.round(position + Math.sign(shift) * .32);
+    slideTo(next, 420);
+  });
+  rail.addEventListener('wheel', event => {
+    if (drag || event.ctrlKey || event.metaKey) return;
+    const dx = event.shiftKey ? event.deltaY : event.deltaX;
+    if (!dx || (!event.shiftKey && Math.abs(dx) < Math.abs(event.deltaY))) return;
+    event.preventDefault();
+    clearTimeout(timer);
+    clearTimeout(wheelEnd);
+    cancelAnimationFrame(frame);
+    render(position + dx / step);
+    wheelEnd = setTimeout(() => slideTo(Math.round(position), 340), 120);
+  }, {passive: false});
+}
+initTeamSlider();
 
 if ('IntersectionObserver' in window) {
   const entrance = new IntersectionObserver(entries => {

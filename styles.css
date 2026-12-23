@@ -279,13 +279,13 @@ html[lang=en] h1 { font: italic clamp(76px,7.8vw,132px)/.97 var(--roman); }
   animation: enter 1s .35s var(--ease) both;
 }
 .counter { display: flex; gap: 16px; align-items: center; min-height: 44px; font: 400 15px/1 Mark, sans-serif; color: #f6f3edd4; font-variant-numeric: tabular-nums; }
-.counter::after {
+.counter::after, .team-play::after {
   content: "";
   width: 9px; height: 12px;
   border-inline: 2px solid currentColor;
   transition: color .25s;
 }
-.counter[aria-pressed=false]::after {
+.counter[aria-pressed=false]::after, .team-play[aria-pressed=false]::after {
   border: 6px solid transparent;
   border-left: 9px solid currentColor;
   border-right: 0;
@@ -406,6 +406,8 @@ html[lang=en] h1 { font: italic clamp(76px,7.8vw,132px)/.97 var(--roman); }
   border-bottom: 1px solid #f6f3ed50;
 }
 .courses .icon, .courses a:hover { color: var(--gold); }
+.team-play { display: grid; place-items: center; width: 44px; color: var(--wine); }
+.team-play:hover::after { color: var(--ink); }
 .team-grid {
   display: grid;
   grid-auto-flow: column;
@@ -416,6 +418,14 @@ html[lang=en] h1 { font: italic clamp(76px,7.8vw,132px)/.97 var(--roman); }
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
 }
+.team-grid.loop {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.team-grid.loop .member { cursor: grab; }
+.team-grid.loop .member:active { cursor: grabbing; }
 .rail { -webkit-tap-highlight-color: transparent; }
 .rail::-webkit-scrollbar { display: none; }
 .rail a { scroll-snap-align: start; outline-offset: -2px; }
@@ -623,6 +633,10 @@ footer a:hover { color: var(--gold); }
   .foot-end { font-size: 12px; min-height: 69px; }
 }
 @media (max-width: 560px) {
+  .team .section-head { gap: 6px; }
+  .team .section-head h2 { font-size: 6.25vw; }
+  .team .controls { gap: 4px; }
+  .team-play { width: 38px; }
   .actions { flex-direction: column; }
   .actions .button { width: min(228px,88%); }
   .hero-copy { padding-bottom: 10px; }
@@ -647,6 +661,9 @@ footer a:hover { color: var(--gold); }
   #status:empty { display: none; }
 }
 @media (max-width: 380px) {
+  .team .controls { gap: 2px; }
+  .team .section-head { gap: 4px; }
+  .team .section-head h2 { font-size: 5.6vw; }
   .bar { --logo: 139px; }
   .counter { gap: 7px; }
   .counter i { width: 38px; }
