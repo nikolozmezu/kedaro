@@ -1,0 +1,10 @@
+# Source files and design approvals remain local.
+/brandbook/
+/By-Ekaterine-*.png
+/By-Ekaterine-*.pdf
+/.agents/
+/.codex/
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
