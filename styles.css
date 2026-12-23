@@ -471,7 +471,8 @@ footer a:hover { color: var(--gold); }
 }
 @media (max-width: 1080px) {
   :root { --top: 82px; --space: 72px; }
-  .bar { width: 90%; --logo: 205px; }
+  .bar { width: 100%; padding-inline: 5%; --logo: 205px; }
+  .languages { right: calc(5% - 7px); }
   .menu-toggle {
     display: flex;
     width: 48px; height: 48px;
@@ -486,8 +487,8 @@ footer a:hover { color: var(--gold); }
   .menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
   #menu {
     display: block;
-    position: absolute; left: -5vw; top: 100%;
-    background: var(--ivory); width: 100vw;
+    position: absolute; left: 0; top: 100%;
+    background: var(--ivory); width: 100%;
     padding: 10px 5vw 28px;
     max-height: calc(100dvh - var(--top)); overflow-y: auto;
     box-shadow: 0 16px 18px #25150912;
