@@ -4,6 +4,7 @@ const header = document.querySelector('.masthead');
 const menuButton = header.querySelector('.menu-toggle');
 const menu = document.getElementById('menu');
 const desktop = matchMedia('(min-width: 1081px)');
+const modern = document.documentElement.classList.contains('modern');
 const sectionLinks = Array.from(menu.querySelectorAll('[data-go]'));
 const sections = Array.from(document.querySelectorAll('main section'));
 const english = () => document.documentElement.lang === 'en';
@@ -109,7 +110,8 @@ window.addEventListener('resize', stopWheel);
 window.addEventListener('wheel', event => {
   if (heroScrollFrame) stopPageScroll();
   const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
-  if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+  if ((modern && header.classList.contains('open')) ||
+      !event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.deltaX || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
       Math.abs(delta) < 45 || event.target.closest?.('textarea, input, .open #menu')) {
     stopWheel();
@@ -134,7 +136,7 @@ const gallery = hero.querySelector('.scenes');
 const scenes = [...gallery.children];
 const area = hero.querySelector('.scene-area span');
 const counter = hero.querySelector('.counter');
-if (document.documentElement.classList.contains('modern')) scenes.push(scenes.shift());
+if (modern) scenes.push(scenes.shift());
 let slide = 0;
 let start;
 let slideTimer;
