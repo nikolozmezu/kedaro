@@ -768,6 +768,8 @@ footer a:hover { color: var(--gold); }
 }
 
 @media (max-width: 560px) {
+  .hero { height: clamp(460px,86svh,800px); }
+  .hero-copy { padding-bottom: clamp(104px,15.5svh,150px); }
   .properties-grid { grid-template-columns: minmax(0,1fr); }
   .property { --inset: 5.5vw; }
   .property .photo { aspect-ratio: 1.35; }
