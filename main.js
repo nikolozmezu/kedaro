@@ -32,9 +32,35 @@ document.addEventListener('click', event => {
   if (!section) return; // The inner pages are intentionally placeholders.
   toggleMenu(false);
   section.setAttribute('tabindex', '-1');
+  if (link.matches('.hero .scroll')) {
+    scrollFromHero(section);
+    return;
+  }
   section.focus({preventScroll: true});
   section.scrollIntoView({behavior: 'smooth', block: 'start'});
 });
+
+// Native smooth scrolling can finish in one frame. Ease the hero arrow's
+// short trip separately and land immediately below the sticky header.
+let heroScrollFrame = 0;
+function scrollFromHero(section) {
+  stopPageScroll();
+  const from = window.scrollY;
+  const distance = section.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  const started = performance.now();
+  function advance(now) {
+    const progress = Math.min(1, Math.max(0, (now - started) / 1100));
+    const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+    window.scrollTo({top: from + distance * eased, behavior: 'instant'});
+    if (progress < 1) {
+      heroScrollFrame = requestAnimationFrame(advance);
+    } else {
+      heroScrollFrame = 0;
+      section.focus({preventScroll: true});
+    }
+  }
+  heroScrollFrame = requestAnimationFrame(advance);
+}
 
 let activeId;
 function updateHeader() {
@@ -63,6 +89,11 @@ function stopWheel() {
   cancelAnimationFrame(wheelFrame);
   wheelFrame = 0;
 }
+function stopPageScroll() {
+  stopWheel();
+  cancelAnimationFrame(heroScrollFrame);
+  heroScrollFrame = 0;
+}
 function advanceWheel(now) {
   const elapsed = Math.max(0, now - lastFrameTime);
   lastFrameTime = now;
@@ -72,10 +103,11 @@ function advanceWheel(now) {
   window.scrollTo({top: wheelPosition, behavior: 'instant'});
   wheelFrame = done ? 0 : requestAnimationFrame(advanceWheel);
 }
-window.addEventListener('pointerdown', stopWheel, {passive: true});
-window.addEventListener('keydown', stopWheel);
+window.addEventListener('pointerdown', stopPageScroll, {passive: true});
+window.addEventListener('keydown', stopPageScroll);
 window.addEventListener('resize', stopWheel);
 window.addEventListener('wheel', event => {
+  if (heroScrollFrame) stopPageScroll();
   const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
   if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.deltaX || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
