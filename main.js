@@ -130,12 +130,22 @@ window.addEventListener('wheel', event => {
 }, {passive: false});
 
 const hero = document.querySelector('.hero');
-const scenes = hero.querySelectorAll('.scenes img');
+const gallery = hero.querySelector('.scenes');
+const scenes = [...gallery.children];
+const area = hero.querySelector('.scene-area span');
 const counter = hero.querySelector('.counter');
+if (document.documentElement.classList.contains('modern')) scenes.push(scenes.shift());
 let slide = 0;
 let start;
 let slideTimer;
 let heroVisible = true;
+function updateArea() {
+  const {area: ka, areaEn: en} = scenes[slide].dataset;
+  area.textContent = english() ? en : ka;
+}
+scenes[slide].classList.add('current');
+gallery.classList.add('ready');
+updateArea();
 function scheduleSlide() {
   clearTimeout(slideTimer);
   if (heroVisible && !document.hidden && !start) {
@@ -157,16 +167,17 @@ function changeScene(direction) {
   scenes[slide].classList.add('current');
   counter.firstElementChild.textContent = String(slide + 1).padStart(2, '0');
   counter.style.setProperty('--offset', slide * 100 + '%');
+  updateArea();
   scheduleSlide();
 }
-function bindControls(section, move, options) {
-  section.querySelector('.prev').addEventListener('click', () => move(-1), options);
-  section.querySelector('.next').addEventListener('click', () => move(1), options);
+function bindControls(section, move) {
+  section.querySelector('.prev').addEventListener('click', () => move(-1));
+  section.querySelector('.next').addEventListener('click', () => move(1));
   section.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
-  }, options);
+  });
 }
 bindControls(hero, changeScene);
 hero.addEventListener('pointerdown', event => {
@@ -192,8 +203,6 @@ hero.addEventListener('pointerup', event => {
 function initCardSlider(rail) {
   const section = rail.closest('section');
   const cards = [...rail.children];
-  const controller = new AbortController();
-  const {signal} = controller;
   const count = cards.length;
   let position = 0;
   let target = 0;
@@ -225,7 +234,7 @@ function initCardSlider(rail) {
   }
   function schedule() {
     clearTimeout(timer);
-    if (signal.aborted || !visible || document.hidden || hovering || drag || rail.matches(':focus-within')) return;
+    if (!visible || document.hidden || hovering || drag || rail.matches(':focus-within')) return;
     timer = setTimeout(() => slideTo(target + 1, 1050), 4000);
   }
   function slideTo(next, duration) {
@@ -257,26 +266,26 @@ function initCardSlider(rail) {
     schedule();
   }, {threshold: .25});
   visibility.observe(rail);
-  document.addEventListener('visibilitychange', schedule, {signal});
+  document.addEventListener('visibilitychange', schedule);
   bindControls(section, direction => {
     clearTimeout(wheelEnd);
     const focused = cards.indexOf(document.activeElement);
     if (focused >= 0) cards[(focused + direction + count) % count].focus({preventScroll: true});
     slideTo(target + direction, 620);
-  }, {signal});
-  rail.addEventListener('focusin', schedule, {signal});
-  rail.addEventListener('focusout', () => queueMicrotask(schedule), {signal});
+  });
+  rail.addEventListener('focusin', schedule);
+  rail.addEventListener('focusout', () => queueMicrotask(schedule));
   rail.addEventListener('pointerenter', event => {
     hovering = event.pointerType === 'mouse';
     schedule();
-  }, {signal});
+  });
   rail.addEventListener('pointerleave', () => {
     hovering = false;
     schedule();
-  }, {signal});
+  });
 
   // Keep vertical page scrolling native and follow a horizontal gesture directly.
-  rail.addEventListener('dragstart', event => event.preventDefault(), {signal});
+  rail.addEventListener('dragstart', event => event.preventDefault());
   rail.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     if (event.pointerType === 'mouse') event.preventDefault();
@@ -285,18 +294,18 @@ function initCardSlider(rail) {
     cancelAnimationFrame(frame);
     drag = {id: event.pointerId, x: event.clientX, from: position};
     rail.setPointerCapture(event.pointerId);
-  }, {signal});
+  });
   rail.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
     render(drag.from + (drag.x - event.clientX) / step);
-  }, {signal});
+  });
   rail.addEventListener('lostpointercapture', event => {
     if (event.pointerId !== drag?.id) return;
     const shift = position - drag.from;
     drag = null;
     const next = Math.round(position + Math.sign(shift) * .32);
     slideTo(next, 420);
-  }, {signal});
+  });
   rail.addEventListener('wheel', event => {
     if (drag || event.ctrlKey || event.metaKey) return;
     const dx = event.shiftKey ? event.deltaY : event.deltaX;
@@ -307,47 +316,16 @@ function initCardSlider(rail) {
     cancelAnimationFrame(frame);
     render(position + dx / step);
     wheelEnd = setTimeout(() => slideTo(Math.round(position), 340), 120);
-  }, {signal, passive: false});
-
-  return () => {
-    controller.abort();
-    resize.disconnect();
-    visibility.disconnect();
-    clearTimeout(timer);
-    clearTimeout(wheelEnd);
-    cancelAnimationFrame(frame);
-    rail.classList.remove('loop');
-    cards.forEach(card => {
-      card.style.removeProperty('translate');
-      card.removeAttribute('tabindex');
-    });
-  };
+  }, {passive: false});
 }
 initCardSlider(document.querySelector('.team-grid'));
-
-// On larger screens all properties stay in their original, fully focusable grid.
-const mobileProperties = matchMedia('(max-width: 560px)');
-let destroyPropertySlider;
-function updatePropertyLayout() {
-  destroyPropertySlider?.();
-  destroyPropertySlider = mobileProperties.matches
-    ? initCardSlider(document.querySelector('.properties-grid'))
-    : null;
-}
-mobileProperties.addEventListener('change', updatePropertyLayout);
-updatePropertyLayout();
 
 if ('IntersectionObserver' in window) {
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      // Reveal a sliding row together, so new cards don't fade in mid-swipe.
-      const row = entry.target.parentElement;
-      const items = row.matches('.rail.loop') ? row.children : [entry.target];
-      for (const item of items) {
-        item.classList.add('arrive');
-        entrance.unobserve(item);
-      }
+      entry.target.classList.add('arrive');
+      entrance.unobserve(entry.target);
     }
   }, {rootMargin: '0px 0px 30px 0px'});
   document.querySelectorAll('.reveal').forEach(el => entrance.observe(el));
@@ -401,6 +379,7 @@ languageButtons.forEach(button => {
     for (const [el, original] of labels) el.setAttribute('aria-label', english() ? el.dataset.label : original);
     languageButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
     showMessage(statusLine.dataset.message);
+    updateArea();
     updateHeader();
   });
 });

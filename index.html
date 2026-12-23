@@ -8,14 +8,21 @@
   <meta name="theme-color" content="#f6f3ed">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script defer src="main.js?v=7"></script>
+  <script>
+    if (new URLSearchParams(location.search).get('design') === 'modern') {
+      document.documentElement.classList.add('modern');
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="modern.css?v=8">
+  <script defer src="main.js?v=8"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 28 20"><path d="M1 10h25m-8-8 8 8-8 8"/></symbol>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
     <symbol id="down" viewBox="0 0 24 32"><path d="M12 1v29m-8-8 8 8 8-8"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
     <symbol id="facebook" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M14.1 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.9 1.8-1.9H18V2.2A21 21 0 0 0 15 2c-3.2 0-5 1.9-5 5.1v2.4H7V13h3v9Z"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 9h4v12H3zm2-6a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 1 1 5 3Zm5 6h3.7v1.65a4 4 0 0 1 3.6-2c3.2 0 4.3 2.1 4.3 5.2V21h-4v-6.5c0-1.5-.36-2.48-1.78-2.48-1.48 0-1.92 1.1-1.92 2.5V21H10Z"/></symbol>
@@ -23,7 +30,10 @@
   <header class="masthead">
     <div class="bar">
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="მენიუ" data-label="Menu"><span></span><span></span></button>
-      <a class="brand" href="#" data-go="home" aria-label="By Ekaterine"><img src="assets/brand.svg" alt="Selected Properties by Ekaterine"></a>
+      <a class="brand" href="#" data-go="home" aria-label="By Ekaterine">
+        <img src="assets/brand.svg" alt="Selected Properties by Ekaterine">
+        <img class="modern-only" src="assets/brand-light.svg" alt="">
+      </a>
       <nav id="menu" aria-label="ნავიგაცია" data-label="Navigation">
         <div>
           <a href="#" data-go="about" data-en="About us">ჩვენ შესახებ</a>
@@ -31,9 +41,9 @@
           <a href="#" data-go="services" data-en="Services">სერვისები</a>
         </div>
         <div>
-          <a href="#" data-go="education" data-en="Education">განათლება</a>
           <a href="#" data-go="news" data-en="News">სიახლეები</a>
-          <a href="#" data-go="contact" data-en="Contact">კონტაქტი</a>
+          <a href="#" data-go="education" data-en="Education">განათლება</a>
+          <a href="#" data-go="contact"><span data-en="Contact">კონტაქტი</span><svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </nav>
       <div class="languages">
@@ -46,21 +56,22 @@
   <main>
     <section class="hero" id="home" aria-label="რჩეული ხედები" data-label="Featured views" tabindex="-1">
       <div class="scenes" aria-hidden="true">
-        <img class="current" src="assets/img/tbilisi.webp" fetchpriority="high" alt="">
-        <img src="assets/img/villa.webp" fetchpriority="low" alt="">
-        <img src="assets/img/terrace.webp" fetchpriority="low" alt="">
+        <img class="tbilisi" src="assets/img/tbilisi.webp" fetchpriority="high" alt="" data-area="თბილისი, საქართველო" data-area-en="Tbilisi, Georgia">
+        <img class="villa" src="assets/img/villa.webp" alt="" data-area="ლისის ტბა, თბილისი" data-area-en="Lisi Lake, Tbilisi">
+        <img class="terrace" src="assets/img/terrace.webp" fetchpriority="low" alt="" data-area="მთაწმინდა, თბილისი" data-area-en="Mtatsminda, Tbilisi">
       </div>
       <div class="hero-copy">
-        <h1><span data-en="Handpicked">თქვენთვის შერჩეული</span> <span data-en="Properties">უძრავი ქონება</span></h1>
+        <h1><span class="classic-only" data-en="Handpicked">თქვენთვის შერჩეული</span><span class="modern-only" data-en="Selected">შერჩეული</span> <span data-en="Properties">უძრავი ქონება</span></h1>
         <p lang="en">Curated Properties. Refined Living.</p>
         <div class="actions">
           <a class="button gold" href="#" data-go="properties"><span data-en="View properties">ობიექტების ნახვა</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button outline" href="#" data-go="contact" data-en="Get in touch">დამიკავშირდით</a>
+          <a class="button outline" href="#" data-go="contact"><span data-en="Get in touch">დამიკავშირდით</span><svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
       <div class="hero-nav">
         <div class="counter" aria-hidden="true"><span>01</span><i></i>03</div>
         <a href="#" class="scroll" data-go="about" aria-label="გაიცანით ეკატერინე" data-label="Meet Ekaterine"><svg class="icon " aria-hidden="true"><use href="#down"/></svg></a>
+        <div class="scene-area modern-only" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg><span></span></div>
         <div class="controls"><button class="circle prev" type="button" aria-label="წინა სლაიდი" data-label="Previous slide"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" type="button" aria-label="შემდეგი სლაიდი" data-label="Next slide"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
       </div>
     </section>
@@ -70,8 +81,8 @@
         <div class="portrait photo reveal"><img src="assets/img/ekaterine.webp" width="1280" height="960" alt="Ekaterine Tchigladze"></div>
         <div class="about-copy reveal">
           <h2 data-en="Meet Ekaterine">გაიცანით ეკატერინე</h2>
-          <p data-en="I’m Ekaterine Tchigladze. When we first meet, I want to know how you imagine an ordinary day in your new home. Where do you enjoy your morning coffee? What would you like to see from your window?">მე ეკატერინე ჭიღლაძე ვარ. ჩვენი პირველი შეხვედრისას მაინტერესებს, როგორ წარმოგიდგენიათ ერთი ჩვეულებრივი დღე ახალ სახლში. სად სვამთ დილის ყავას? რისი დანახვა გინდათ ფანჯრიდან?</p>
-          <p data-en="These details guide my search. My team and I will help you compare properties, negotiate the terms and see the purchase through.">სწორედ ამ დეტალებით ვიწყებ სახლის ძიებას. მე და ჩემი გუნდი დაგეხმარებით ობიექტების შედარებაში, პირობებზე მოლაპარაკებასა და გარიგების დასრულებაში.</p>
+          <p data-en="I’m Ekaterine Tchigladze, a real estate broker in Tbilisi. Before we visit a property, I like to hear about your daily routine and what you hope to find in a new home.">მე ეკატერინე ჭიღლაძე ვარ, უძრავი ქონების ბროკერი. სანამ პირველ სახლს გაჩვენებთ, მინდა გავიგო, როგორია თქვენი ყოველდღიურობა და რას ეძებთ ახალ სახლში.</p>
+          <p data-en="My team and I handpick homes for you in and around Tbilisi. We’ll walk through them together, compare the options and negotiate the terms on your behalf.">მე და ჩემი გუნდი თქვენთვის ვარჩევთ სახლებს თბილისსა და მის შემოგარენში. ერთად ვათვალიერებთ თითოეულ მათგანს, ვადარებთ პირობებს და თქვენი სახელით ვაწარმოებთ მოლაპარაკებას.</p>
           <div class="signature" lang="ka">ეკატერინე</div>
           <a class="link" href="#"><span data-en="More about me">ჩემ შესახებ</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
@@ -82,35 +93,40 @@
       <div class="wrap">
         <div class="section-head central reveal">
           <h2 data-en="Selected Properties">რჩეული ობიექტები</h2>
-          <div class="controls"><button class="circle prev" type="button" aria-label="წინა ობიექტი" data-label="Previous property"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" type="button" aria-label="შემდეგი ობიექტი" data-label="Next property"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
         </div>
-        <div class="rail properties-grid">
+        <div class="properties-grid">
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/terrace.webp" loading="lazy" alt=""></div>
             <h3 data-en="Mtatsminda penthouse">პენტჰაუსი მთაწმინდაზე</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/villa.webp" loading="lazy" alt=""></div>
             <h3 data-en="Villa by Lisi Lake">ვილა ლისის ტბასთან</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/vera.webp" loading="lazy" alt=""></div>
             <h3 data-en="Period apartment in Vera">ისტორიული ბინა ვერაზე</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/house.webp" loading="lazy" alt=""></div>
             <h3 data-en="Woodland home in Kojori">სახლი კოჯრის ტყეში</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/tbilisi.webp" loading="lazy" alt=""></div>
             <h3 data-en="Apartment overlooking Tbilisi">ბინა თბილისის ხედით</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/city.webp" loading="lazy" alt=""></div>
             <h3 data-en="Residence in Vake">რეზიდენცია ვაკეში</h3>
+            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
         </div>
-        <div class="center"><a class="button outline" href="#"><span data-en="View all properties">ყველა ობიექტის ნახვა</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div class="center"><a class="button wine" href="#"><span data-en="View all properties">ყველა ობიექტის ნახვა</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
     </section>
 
@@ -283,8 +299,8 @@
           <a href="#" data-go="services" data-en="Services">სერვისები</a>
         </div>
         <div>
-          <a href="#" data-go="education" data-en="Education">განათლება</a>
           <a href="#" data-go="news" data-en="News">სიახლეები</a>
+          <a href="#" data-go="education" data-en="Education">განათლება</a>
           <a href="#" data-go="contact" data-en="Contact">კონტაქტი</a>
         </div>
         <div>
