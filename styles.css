@@ -278,19 +278,7 @@ html[lang=en] h1 { font: italic clamp(76px,7.8vw,132px)/.97 var(--roman); }
   align-items: center;
   animation: enter 1s .35s var(--ease) both;
 }
-.counter { display: flex; gap: 16px; align-items: center; min-height: 44px; font: 400 15px/1 Mark, sans-serif; color: #f6f3edd4; font-variant-numeric: tabular-nums; }
-.counter::after {
-  content: "";
-  width: 9px; height: 12px;
-  border-inline: 2px solid currentColor;
-  transition: color .25s;
-}
-.counter[aria-pressed=false]::after {
-  border: 6px solid transparent;
-  border-left: 9px solid currentColor;
-  border-right: 0;
-}
-.counter:hover::after { color: var(--gold); }
+.counter { display: flex; gap: 16px; align-items: center; font: 400 15px/1 Mark, sans-serif; color: #f6f3edd4; font-variant-numeric: tabular-nums; }
 .counter span { font-family: Caps,sans-serif; color: white; }
 .counter i { position: relative; width: clamp(90px,8vw,150px); height: 1px; background: #ffffff65; }
 .counter i::after { content: ""; position: absolute; width: 33.333%; background: var(--gold); height: 2px; top: -1px; transform: translateX(var(--offset,0%)); transition: transform .7s var(--ease); }

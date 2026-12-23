@@ -138,14 +138,10 @@ let slideTimer;
 let heroVisible = true;
 function scheduleSlide() {
   clearTimeout(slideTimer);
-  if (heroVisible && !document.hidden && !start && counter.getAttribute('aria-pressed') === 'true') {
+  if (heroVisible && !document.hidden && !start) {
     slideTimer = setTimeout(() => changeScene(1), 6000);
   }
 }
-counter.addEventListener('click', () => {
-  counter.setAttribute('aria-pressed', String(counter.getAttribute('aria-pressed') !== 'true'));
-  scheduleSlide();
-});
 document.addEventListener('visibilitychange', scheduleSlide);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
