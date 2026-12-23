@@ -8,16 +8,8 @@
   <meta name="theme-color" content="#f6f3ed">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <script>
-    const design = new URLSearchParams(location.search).get('design');
-    if (design === 'modern' || design === 'caps') {
-      document.documentElement.classList.add('modern');
-      if (design === 'caps') document.documentElement.classList.add('caps');
-    }
-  </script>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <link rel="stylesheet" href="modern.css?v=10">
-  <script defer src="main.js?v=9"></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script defer src="main.js?v=11"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,7 +26,7 @@
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="მენიუ" data-label="Menu"><span></span><span></span></button>
       <a class="brand" href="#" data-go="home" aria-label="By Ekaterine">
         <img src="assets/brand.svg" alt="Selected Properties by Ekaterine">
-        <img class="modern-only" src="assets/brand-light.svg" alt="">
+        <img src="assets/brand-light.svg" alt="">
       </a>
       <nav id="menu" aria-label="ნავიგაცია" data-label="Navigation">
         <div>
@@ -45,7 +37,7 @@
         <div>
           <a href="#" data-go="news" data-en="News">სიახლეები</a>
           <a href="#" data-go="education" data-en="Education">განათლება</a>
-          <a href="#" data-go="contact"><span data-en="Contact">კონტაქტი</span><svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a href="#" data-go="contact"><span data-en="Contact">კონტაქტი</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </nav>
       <div class="languages">
@@ -58,23 +50,22 @@
   <main>
     <section class="hero" id="home" aria-label="რჩეული ხედები" data-label="Featured views" tabindex="-1">
       <div class="scenes" aria-hidden="true">
-        <img class="tbilisi" src="assets/img/tbilisi.webp" fetchpriority="high" alt="" data-area="თბილისი, საქართველო" data-area-en="Tbilisi, Georgia">
-        <img class="villa" src="assets/img/villa.webp" alt="" data-area="ლისის ტბა, თბილისი" data-area-en="Lisi Lake, Tbilisi">
+        <img class="villa current" src="assets/img/villa.webp" fetchpriority="high" alt="" data-area="ლისის ტბა, თბილისი" data-area-en="Lisi Lake, Tbilisi">
         <img class="terrace" src="assets/img/terrace.webp" fetchpriority="low" alt="" data-area="მთაწმინდა, თბილისი" data-area-en="Mtatsminda, Tbilisi">
+        <img class="tbilisi" src="assets/img/tbilisi.webp" fetchpriority="low" alt="" data-area="თბილისი, საქართველო" data-area-en="Tbilisi, Georgia">
       </div>
       <div class="hero-copy">
-        <h1><span class="classic-only" data-en="Handpicked">თქვენთვის შერჩეული</span><span class="modern-only" data-en="Selected">შერჩეული</span> <span data-en="Properties">უძრავი ქონება</span></h1>
+        <h1><span data-en="Selected">შერჩეული</span> <span data-en="Properties">უძრავი ქონება</span></h1>
         <p lang="en">Curated Properties. Refined Living.</p>
         <div class="actions">
-          <a class="button gold" href="#" data-go="properties"><span data-en="View properties">ობიექტების ნახვა</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button outline" href="#" data-go="contact"><span data-en="Get in touch">დამიკავშირდით</span><svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a class="button gold" href="#" data-go="properties"><span data-en="View properties">ობიექტების ნახვა</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="#" data-go="contact"><span data-en="Get in touch">დამიკავშირდით</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
       <div class="hero-nav">
-        <div class="counter classic-only" aria-hidden="true"><span>01</span><i></i>03</div>
-        <a href="#" class="scroll" data-go="about" aria-label="გაიცანით ეკატერინე" data-label="Meet Ekaterine"><svg class="icon " aria-hidden="true"><use href="#down"/></svg></a>
-        <div class="scene-area modern-only" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg><span></span></div>
-        <div class="controls"><button class="circle prev" type="button" aria-label="წინა სლაიდი" data-label="Previous slide"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" type="button" aria-label="შემდეგი სლაიდი" data-label="Next slide"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        <a href="#" class="scroll" data-go="about" aria-label="გაიცანით ეკატერინე" data-label="Meet Ekaterine"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <div class="scene-area" aria-hidden="true"><svg class="icon"><use href="#pin"/></svg><span></span></div>
+        <div class="controls"><button class="circle prev" type="button" aria-label="წინა სლაიდი" data-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle next" type="button" aria-label="შემდეგი სლაიდი" data-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
       </div>
     </section>
 
@@ -86,7 +77,7 @@
           <p data-en="I’m Ekaterine Tchigladze, a real estate broker in Tbilisi. Before we visit a property, I like to hear about your daily routine and what you hope to find in a new home.">მე ეკატერინე ჭიღლაძე ვარ, უძრავი ქონების ბროკერი. სანამ პირველ სახლს გაჩვენებთ, მინდა გავიგო, როგორია თქვენი ყოველდღიურობა და რას ეძებთ ახალ სახლში.</p>
           <p data-en="My team and I handpick homes for you in and around Tbilisi. We’ll walk through them together, compare the options and negotiate the terms on your behalf.">მე და ჩემი გუნდი თქვენთვის ვარჩევთ სახლებს თბილისსა და მის შემოგარენში. ერთად ვათვალიერებთ თითოეულ მათგანს, ვადარებთ პირობებს და თქვენი სახელით ვაწარმოებთ მოლაპარაკებას.</p>
           <div class="signature" lang="ka">ეკატერინე</div>
-          <a class="link" href="#"><span data-en="More about me">ჩემ შესახებ</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#"><span data-en="More about me">ჩემ შესახებ</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -100,32 +91,32 @@
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/terrace.webp" loading="lazy" alt=""></div>
             <h3 data-en="Mtatsminda penthouse">პენტჰაუსი მთაწმინდაზე</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/villa.webp" loading="lazy" alt=""></div>
             <h3 data-en="Villa by Lisi Lake">ვილა ლისის ტბასთან</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/vera.webp" loading="lazy" alt=""></div>
             <h3 data-en="Period apartment in Vera">ისტორიული ბინა ვერაზე</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/house.webp" loading="lazy" alt=""></div>
             <h3 data-en="Woodland home in Kojori">სახლი კოჯრის ტყეში</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/tbilisi.webp" loading="lazy" alt=""></div>
             <h3 data-en="Apartment overlooking Tbilisi">ბინა თბილისის ხედით</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
           <a class="property reveal" href="#">
             <div class="photo"><img src="assets/img/city.webp" loading="lazy" alt=""></div>
             <h3 data-en="Residence in Vake">რეზიდენცია ვაკეში</h3>
-            <svg class="icon modern-only" aria-hidden="true"><use href="#diagonal"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
         </div>
         <div class="center"><a class="button wine" href="#"><span data-en="View all properties">ყველა ობიექტის ნახვა</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
@@ -140,13 +131,13 @@
             <img src="assets/img/investment.webp" loading="lazy" alt="">
             <h3 data-en="Investment consulting">საინვესტიციო კონსულტაცია</h3>
             <p data-en="Compare locations, purchase costs and potential rental income before making an offer.">ერთად შევადაროთ უბნები, შეძენის ხარჯები და გაქირავებით მოსალოდნელი შემოსავალი.</p>
-            <span class="link"><span data-en="Learn more">დეტალურად</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="link"><span data-en="Learn more">დეტალურად</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="service photo reveal" href="#">
             <img src="assets/img/renovation.webp" loading="lazy" alt="">
             <h3 data-en="Renovation management">სარემონტო პროექტების მართვა</h3>
             <p data-en="We plan your budget, coordinate the team and oversee the renovation from start to finish.">ვგეგმავთ ბიუჯეტს, ვარჩევთ გუნდს და ვაკვირდებით სამუშაოების ხარისხსა და ვადებს.</p>
-            <span class="link"><span data-en="Learn more">დეტალურად</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="link"><span data-en="Learn more">დეტალურად</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
       </div>
@@ -156,10 +147,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2 data-en="News">სიახლეები</h2>
-          <a class="link" href="#"><span data-en="All news">ყველა სიახლე</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#"><span data-en="All news">ყველა სიახლე</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="journal">
-          <a href="#" class="story feature reveal">
+          <a href="#" class="story reveal">
             <div class="photo"><img src="assets/img/sold.webp" alt="" loading="lazy"></div>
             <div class="story-body">
               <div class="meta"><span data-en="Market">ბაზარი</span><time datetime="2026-12-14">14.12.2026</time></div>
@@ -167,22 +158,20 @@
               <p data-en="The privacy of the garden and the light in the living room can matter as much as floor area.">ეზოს განლაგება, ბუნებრივი სინათლე და სიმშვიდე — რას აქცევენ ყურადღებას მყიდველები სახლის დათვალიერებისას.</p>
             </div>
           </a>
-          <a href="#" class="story brief reveal">
+          <a href="#" class="story reveal">
             <div class="photo"><img src="assets/img/keys.webp" alt="" loading="lazy"></div>
             <div class="story-body">
               <div class="meta"><span data-en="Guide">რჩევები</span><time datetime="2026-12-08">08.12.2026</time></div>
               <h3 data-en="Before you pick up the keys">გასაღების გადმობარებამდე</h3>
               <p data-en="A checklist for the day you take possession of your new apartment.">რა უნდა შეამოწმოთ ბინის ჩაბარების დღეს.</p>
-              <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg>
             </div>
           </a>
-          <a href="#" class="story brief reveal">
+          <a href="#" class="story reveal">
             <div class="photo"><img src="assets/img/office.webp" alt="" loading="lazy"></div>
             <div class="story-body">
               <div class="meta"><span data-en="Education">განათლება</span><time datetime="2026-11-27">27.11.2026</time></div>
               <h3 data-en="A new course for brokers">ახალი კურსი ბროკერებისთვის</h3>
               <p data-en="Learn how to lead a negotiation using real case studies.">მოლაპარაკების ტექნიკა რეალური გარიგებების მაგალითებზე.</p>
-              <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg>
             </div>
           </a>
         </div>
@@ -195,8 +184,8 @@
           <h2 data-en="Education">განათლება</h2>
           <p data-en="Explore the profession with Ekaterine. Practise evaluating a property and negotiating a deal through real examples.">ეკატერინესთან ერთად, რეალური მაგალითებით ისწავლით, როგორ შეაფასოთ ქონება და წარმართოთ მოლაპარაკება.</p>
           <div class="courses">
-            <a href="#"><span data-en="The foundations of real estate">უძრავი ქონების საფუძვლები</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="#"><span data-en="The art of negotiation">მოლაპარაკების ხელოვნება</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#"><span data-en="The foundations of real estate">უძრავი ქონების საფუძვლები</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#"><span data-en="The art of negotiation">მოლაპარაკების ხელოვნება</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <a class="button outline" href="#" data-en="All courses">ყველა კურსი</a>
         </div>
@@ -216,41 +205,41 @@
         <div class="rail team-grid reveal">
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team1.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Nini Osepashvili">ნინი ოსეფაშვილი</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Nini Osepashvili">ნინი ოსეფაშვილი</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Co-founder">თანადამფუძნებელი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team2.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Lika Namgalauri">ლიკა ნამგალაური</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Lika Namgalauri">ლიკა ნამგალაური</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Co-founder">თანადამფუძნებელი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team3.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Tea Abutidze">თეა აბუთიძე</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Tea Abutidze">თეა აბუთიძე</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Co-founder">თანადამფუძნებელი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team4.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Ana Namgalauri">ანა ნამგალაური</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Ana Namgalauri">ანა ნამგალაური</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Broker">ბროკერი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team5.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Samson Barvenashvili">სამსონ ბარვენაშვილი</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Samson Barvenashvili">სამსონ ბარვენაშვილი</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Property search specialist">ქონების შერჩევის ექსპერტი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team6.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Ketevan Bibilashvili">ქეთევან ბიბილაშვილი</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Ketevan Bibilashvili">ქეთევან ბიბილაშვილი</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Broker">ბროკერი</p>
           </a>
           <a class="member" href="#">
             <div class="photo"><img src="assets/img/team7.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Akaki Tsivtsivadze">აკაკი წივწივაძე</span><svg class="icon " aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <h3><span data-en="Akaki Tsivtsivadze">აკაკი წივწივაძე</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Broker">ბროკერი</p>
           </a>
         </div>
-        <div class="center"><a class="button outline" href="#"><span data-en="Meet the full team">გუნდის სრული სია</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div class="center"><a class="button outline" href="#"><span data-en="Meet the full team">გუნდის სრული სია</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
     </section>
 
@@ -265,9 +254,9 @@
             <div><dt>WhatsApp</dt><dd><a href="#">+995 593 61 81 81</a></dd></div>
           </dl>
           <div class="social">
-            <a class="circle" href="#" aria-label="Instagram"><svg class="icon " aria-hidden="true"><use href="#instagram"/></svg></a>
-            <a class="circle" href="#" aria-label="Facebook"><svg class="icon " aria-hidden="true"><use href="#facebook"/></svg></a>
-            <a class="circle" href="#" aria-label="LinkedIn"><svg class="icon " aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a class="circle" href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg></a>
+            <a class="circle" href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#facebook"/></svg></a>
+            <a class="circle" href="#" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
           </div>
         </div>
         <form class="reveal" novalidate>
@@ -284,7 +273,7 @@
             <textarea name="message" rows="3" required maxlength="1500"></textarea>
           </label>
           <div class="wide submit">
-            <button class="button wine" type="submit"><span data-en="Send message">გაგზავნა</span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="button wine" type="submit"><span data-en="Send message">გაგზავნა</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
             <p role="status" id="status"></p>
           </div>
         </form>
@@ -313,7 +302,7 @@
       </div>
       <div class="foot-end">
         <span lang="en">© 2026 Selected Properties by Ekaterine</span>
-        <a href="#" data-go="home" aria-label="დასაწყისში დაბრუნება" data-label="Back to top"><svg class="icon " aria-hidden="true"><use href="#down"/></svg></a>
+        <a href="#" data-go="home" aria-label="დასაწყისში დაბრუნება" data-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </div>
   </footer>

@@ -4,7 +4,6 @@ const header = document.querySelector('.masthead');
 const menuButton = header.querySelector('.menu-toggle');
 const menu = document.getElementById('menu');
 const desktop = matchMedia('(min-width: 1081px)');
-const modern = document.documentElement.classList.contains('modern');
 const sectionLinks = Array.from(menu.querySelectorAll('[data-go]'));
 const sections = Array.from(document.querySelectorAll('main section'));
 const english = () => document.documentElement.lang === 'en';
@@ -110,10 +109,10 @@ window.addEventListener('resize', stopWheel);
 window.addEventListener('wheel', event => {
   if (heroScrollFrame) stopPageScroll();
   const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
-  if ((modern && header.classList.contains('open')) ||
+  if (header.classList.contains('open') ||
       !event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.deltaX || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
-      Math.abs(delta) < 45 || event.target.closest?.('textarea, input, .open #menu')) {
+      Math.abs(delta) < 45 || event.target.closest?.('textarea, input')) {
     stopWheel();
     return;
   }
@@ -132,11 +131,8 @@ window.addEventListener('wheel', event => {
 }, {passive: false});
 
 const hero = document.querySelector('.hero');
-const gallery = hero.querySelector('.scenes');
-const scenes = [...gallery.children];
+const scenes = hero.querySelectorAll('.scenes img');
 const area = hero.querySelector('.scene-area span');
-const counter = hero.querySelector('.counter');
-if (modern) scenes.push(scenes.shift());
 let slide = 0;
 let start;
 let slideTimer;
@@ -145,8 +141,6 @@ function updateArea() {
   const {area: ka, areaEn: en} = scenes[slide].dataset;
   area.textContent = english() ? en : ka;
 }
-scenes[slide].classList.add('current');
-gallery.classList.add('ready');
 updateArea();
 function scheduleSlide() {
   clearTimeout(slideTimer);
@@ -167,8 +161,6 @@ function changeScene(direction) {
   scenes[slide].classList.remove('current');
   slide = (slide + direction + scenes.length) % scenes.length;
   scenes[slide].classList.add('current');
-  counter.firstElementChild.textContent = String(slide + 1).padStart(2, '0');
-  counter.style.setProperty('--offset', slide * 100 + '%');
   updateArea();
   scheduleSlide();
 }
