@@ -51,6 +51,17 @@
 html[lang="en"] { --display: var(--roman); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--top); scroll-behavior: smooth; }
+html::-webkit-scrollbar { width: 11px; }
+html::-webkit-scrollbar-track { background: var(--ivory); }
+html::-webkit-scrollbar-thumb {
+  background: var(--wine);
+  border: 2px solid var(--ivory);
+  border-radius: 10px;
+}
+html::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--wine) var(--ivory); scrollbar-width: thin; }
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -204,7 +215,7 @@ a:hover .photo img, a.photo:hover img { transform: scale(1.055); }
 .languages button:hover { color: #9a6623; }
 .menu-toggle { display: none; }
 
-/* The first image stays visible until a visitor changes it. */
+/* Hero slideshow */
 .hero {
   height: clamp(580px, calc(100vh - var(--top)), 64vw);
   height: clamp(580px, calc(100svh - var(--top)), 64vw);
@@ -267,7 +278,19 @@ html[lang=en] h1 { font: italic clamp(76px,7.8vw,132px)/.97 var(--roman); }
   align-items: center;
   animation: enter 1s .35s var(--ease) both;
 }
-.counter { display: flex; gap: 16px; align-items: center; font: 400 15px/1 Mark, sans-serif; color: #f6f3edd4; font-variant-numeric: tabular-nums; }
+.counter { display: flex; gap: 16px; align-items: center; min-height: 44px; font: 400 15px/1 Mark, sans-serif; color: #f6f3edd4; font-variant-numeric: tabular-nums; }
+.counter::after {
+  content: "";
+  width: 9px; height: 12px;
+  border-inline: 2px solid currentColor;
+  transition: color .25s;
+}
+.counter[aria-pressed=false]::after {
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+}
+.counter:hover::after { color: var(--gold); }
 .counter span { font-family: Caps,sans-serif; color: white; }
 .counter i { position: relative; width: clamp(90px,8vw,150px); height: 1px; background: #ffffff65; }
 .counter i::after { content: ""; position: absolute; width: 33.333%; background: var(--gold); height: 2px; top: -1px; transform: translateX(var(--offset,0%)); transition: transform .7s var(--ease); }

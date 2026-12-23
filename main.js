@@ -54,17 +54,82 @@ updateHeader();
 window.addEventListener('scroll', updateHeader, {passive: true});
 window.addEventListener('resize', updateHeader);
 
-// The hero uses a deliberate manual change. The text and its targets stay in place.
+// Ease large mouse-wheel steps. Leave touch, precision scrolling and zoom native.
+let wheelFrame = 0;
+let wheelTarget = 0;
+let wheelPosition = 0;
+let lastFrameTime = 0;
+function stopWheel() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+}
+function advanceWheel(now) {
+  const elapsed = Math.max(0, now - lastFrameTime);
+  lastFrameTime = now;
+  const distance = wheelTarget - wheelPosition;
+  const done = Math.abs(distance) < 1;
+  wheelPosition = done ? wheelTarget : wheelTarget - distance * Math.exp(-elapsed / 50);
+  window.scrollTo({top: wheelPosition, behavior: 'instant'});
+  wheelFrame = done ? 0 : requestAnimationFrame(advanceWheel);
+}
+window.addEventListener('pointerdown', stopWheel, {passive: true});
+window.addEventListener('keydown', stopWheel);
+window.addEventListener('resize', stopWheel);
+window.addEventListener('wheel', event => {
+  const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
+  if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.deltaX || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
+      Math.abs(delta) < 45 || event.target.closest?.('textarea, input, .open #menu')) {
+    stopWheel();
+    return;
+  }
+
+  const from = window.scrollY;
+  const limit = document.documentElement.scrollHeight - window.innerHeight;
+  const continuing = wheelFrame && (wheelTarget - from) * delta > 0;
+  wheelTarget = Math.max(0, Math.min(limit, (continuing ? wheelTarget : from) + delta));
+  if (wheelTarget === from) return stopWheel();
+  event.preventDefault();
+  if (!wheelFrame) {
+    wheelPosition = from;
+    lastFrameTime = performance.now();
+    wheelFrame = requestAnimationFrame(advanceWheel);
+  }
+}, {passive: false});
+
 const hero = document.querySelector('.hero');
 const scenes = hero.querySelectorAll('.scenes img');
 const counter = hero.querySelector('.counter');
 let slide = 0;
+let start;
+let slideTimer;
+let heroVisible = true;
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (heroVisible && !document.hidden && !start && counter.getAttribute('aria-pressed') === 'true') {
+    slideTimer = setTimeout(() => changeScene(1), 6000);
+  }
+}
+counter.addEventListener('click', () => {
+  counter.setAttribute('aria-pressed', String(counter.getAttribute('aria-pressed') !== 'true'));
+  scheduleSlide();
+});
+document.addEventListener('visibilitychange', scheduleSlide);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    scheduleSlide();
+  }).observe(hero);
+} else {
+  scheduleSlide();
+}
 function changeScene(direction) {
   scenes[slide].classList.remove('current');
   slide = (slide + direction + scenes.length) % scenes.length;
   scenes[slide].classList.add('current');
   counter.firstElementChild.textContent = String(slide + 1).padStart(2, '0');
   counter.style.setProperty('--offset', slide * 100 + '%');
+  scheduleSlide();
 }
 function bindControls(section, move) {
   section.querySelector('.prev').addEventListener('click', () => move(-1));
@@ -76,19 +141,24 @@ function bindControls(section, move) {
   });
 }
 bindControls(hero, changeScene);
-let start;
 hero.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0 || event.target.closest('a,button')) return;
   start = {x: event.clientX, y: event.clientY};
+  clearTimeout(slideTimer);
   hero.setPointerCapture(event.pointerId);
 });
-hero.addEventListener('pointercancel', () => { start = null; });
+hero.addEventListener('lostpointercapture', () => {
+  if (!start) return;
+  start = null;
+  scheduleSlide();
+});
 hero.addEventListener('pointerup', event => {
   if (!start || !event.isPrimary) return;
   const dx = event.clientX - start.x;
   const dy = event.clientY - start.y;
   start = null;
   if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) changeScene(dx < 0 ? 1 : -1);
+  else scheduleSlide();
 });
 
 // Native scroll snapping keeps swipes and trackpads usable between breakpoints.
