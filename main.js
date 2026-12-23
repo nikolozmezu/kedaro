@@ -131,14 +131,14 @@ function changeScene(direction) {
   counter.style.setProperty('--offset', slide * 100 + '%');
   scheduleSlide();
 }
-function bindControls(section, move) {
-  section.querySelector('.prev').addEventListener('click', () => move(-1));
-  section.querySelector('.next').addEventListener('click', () => move(1));
+function bindControls(section, move, options) {
+  section.querySelector('.prev').addEventListener('click', () => move(-1), options);
+  section.querySelector('.next').addEventListener('click', () => move(1), options);
   section.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
-  });
+  }, options);
 }
 bindControls(hero, changeScene);
 hero.addEventListener('pointerdown', event => {
@@ -161,34 +161,11 @@ hero.addEventListener('pointerup', event => {
   else scheduleSlide();
 });
 
-// The mobile property list uses native scroll snapping.
-document.querySelectorAll('.properties-grid').forEach(rail => {
+function initCardSlider(rail) {
   const section = rail.closest('section');
-  let target = 0;
-  let settling;
-  function move(direction) {
-    const limit = rail.scrollWidth - rail.clientWidth;
-    if (limit <= 1) return;
-    const step = rail.children[1].offsetLeft - rail.firstElementChild.offsetLeft;
-    const index = Math.round(target / step) + direction;
-    if (direction > 0 && target >= limit - 2) target = 0;
-    else if (direction < 0 && target < 2) target = limit;
-    else target = Math.max(0, Math.min(limit, index * step));
-    rail.scrollTo({left: target, behavior: 'smooth'});
-  }
-  bindControls(section, move);
-  rail.addEventListener('scroll', () => {
-    clearTimeout(settling);
-    settling = setTimeout(() => { target = rail.scrollLeft; }, 100);
-  }, {passive: true});
-  window.addEventListener('resize', () => { target = rail.scrollLeft; });
-});
-
-function initTeamSlider() {
-  const team = document.getElementById('team');
-  const rail = team.querySelector('.team-grid');
   const cards = [...rail.children];
-  const play = team.querySelector('.team-play');
+  const controller = new AbortController();
+  const {signal} = controller;
   const count = cards.length;
   let position = 0;
   let target = 0;
@@ -196,7 +173,7 @@ function initTeamSlider() {
   let visible = false;
   let hovering = false;
 
-  // Work in card widths. Wrap each portrait while it is outside the viewport.
+  // Work in card widths. Wrap each card while it is outside the viewport.
   function render(value) {
     position = value;
     cards.forEach((card, index) => {
@@ -220,10 +197,8 @@ function initTeamSlider() {
   }
   function schedule() {
     clearTimeout(timer);
-    if (!visible || document.hidden || hovering || drag || rail.matches(':focus-within')) return;
-    if (play.getAttribute('aria-pressed') === 'true') {
-      timer = setTimeout(() => slideTo(target + 1, 1050), 4000);
-    }
+    if (signal.aborted || !visible || document.hidden || hovering || drag || rail.matches(':focus-within')) return;
+    timer = setTimeout(() => slideTo(target + 1, 1050), 4000);
   }
   function slideTo(next, duration) {
     clearTimeout(timer);
@@ -246,36 +221,34 @@ function initTeamSlider() {
   }
   rail.classList.add('loop');
   measure();
-  new ResizeObserver(measure).observe(rail);
-  new IntersectionObserver(([entry]) => {
+  const resize = new ResizeObserver(measure);
+  resize.observe(rail);
+  const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= .25;
     if (visible) rail.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
     schedule();
-  }, {threshold: .25}).observe(rail);
-  document.addEventListener('visibilitychange', schedule);
-  play.addEventListener('click', () => {
-    play.setAttribute('aria-pressed', String(play.getAttribute('aria-pressed') !== 'true'));
-    schedule();
-  });
-  bindControls(team, direction => {
+  }, {threshold: .25});
+  visibility.observe(rail);
+  document.addEventListener('visibilitychange', schedule, {signal});
+  bindControls(section, direction => {
     clearTimeout(wheelEnd);
     const focused = cards.indexOf(document.activeElement);
     if (focused >= 0) cards[(focused + direction + count) % count].focus({preventScroll: true});
     slideTo(target + direction, 620);
-  });
-  rail.addEventListener('focusin', schedule);
-  rail.addEventListener('focusout', () => queueMicrotask(schedule));
+  }, {signal});
+  rail.addEventListener('focusin', schedule, {signal});
+  rail.addEventListener('focusout', () => queueMicrotask(schedule), {signal});
   rail.addEventListener('pointerenter', event => {
     hovering = event.pointerType === 'mouse';
     schedule();
-  });
+  }, {signal});
   rail.addEventListener('pointerleave', () => {
     hovering = false;
     schedule();
-  });
+  }, {signal});
 
   // Keep vertical page scrolling native and follow a horizontal gesture directly.
-  rail.addEventListener('dragstart', event => event.preventDefault());
+  rail.addEventListener('dragstart', event => event.preventDefault(), {signal});
   rail.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     if (event.pointerType === 'mouse') event.preventDefault();
@@ -284,18 +257,18 @@ function initTeamSlider() {
     cancelAnimationFrame(frame);
     drag = {id: event.pointerId, x: event.clientX, from: position};
     rail.setPointerCapture(event.pointerId);
-  });
+  }, {signal});
   rail.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
     render(drag.from + (drag.x - event.clientX) / step);
-  });
+  }, {signal});
   rail.addEventListener('lostpointercapture', event => {
     if (event.pointerId !== drag?.id) return;
     const shift = position - drag.from;
     drag = null;
     const next = Math.round(position + Math.sign(shift) * .32);
     slideTo(next, 420);
-  });
+  }, {signal});
   rail.addEventListener('wheel', event => {
     if (drag || event.ctrlKey || event.metaKey) return;
     const dx = event.shiftKey ? event.deltaY : event.deltaX;
@@ -306,16 +279,47 @@ function initTeamSlider() {
     cancelAnimationFrame(frame);
     render(position + dx / step);
     wheelEnd = setTimeout(() => slideTo(Math.round(position), 340), 120);
-  }, {passive: false});
+  }, {signal, passive: false});
+
+  return () => {
+    controller.abort();
+    resize.disconnect();
+    visibility.disconnect();
+    clearTimeout(timer);
+    clearTimeout(wheelEnd);
+    cancelAnimationFrame(frame);
+    rail.classList.remove('loop');
+    cards.forEach(card => {
+      card.style.removeProperty('translate');
+      card.removeAttribute('tabindex');
+    });
+  };
 }
-initTeamSlider();
+initCardSlider(document.querySelector('.team-grid'));
+
+// On larger screens all properties stay in their original, fully focusable grid.
+const mobileProperties = matchMedia('(max-width: 560px)');
+let destroyPropertySlider;
+function updatePropertyLayout() {
+  destroyPropertySlider?.();
+  destroyPropertySlider = mobileProperties.matches
+    ? initCardSlider(document.querySelector('.properties-grid'))
+    : null;
+}
+mobileProperties.addEventListener('change', updatePropertyLayout);
+updatePropertyLayout();
 
 if ('IntersectionObserver' in window) {
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('arrive');
-      entrance.unobserve(entry.target);
+      // Reveal a sliding row together, so new cards don't fade in mid-swipe.
+      const row = entry.target.parentElement;
+      const items = row.matches('.rail.loop') ? row.children : [entry.target];
+      for (const item of items) {
+        item.classList.add('arrive');
+        entrance.unobserve(item);
+      }
     }
   }, {rootMargin: '0px 0px 30px 0px'});
   document.querySelectorAll('.reveal').forEach(el => entrance.observe(el));
