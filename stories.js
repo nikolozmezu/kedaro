@@ -1,4 +1,4 @@
-// Article metadata, newest first. Each body is a template in news.html. Text pairs are [Georgian, English].
+// Preview cards and their original slugs. All open one sample post. Text pairs are [Georgian, English].
 const stories = [
   {
     slug: 'home-value', topic: 'property', date: '2026-12-14',

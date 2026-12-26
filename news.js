@@ -1,7 +1,19 @@
 'use strict';
 
 (() => {
-  const params = new URLSearchParams(location.search);
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('article');
+  const sample = stories.find(story => story.slug === 'home-value');
+  if (!stories.some(story => story.slug === requested)) {
+    location.replace(url.searchParams.get('lang') === 'en' ? 'index.html?lang=en#news' : 'index.html#news');
+    return;
+  }
+  // Keep previously shared article links working during the single-post demo.
+  if (requested !== sample.slug) {
+    url.searchParams.set('article', sample.slug);
+    history.replaceState(history.state, '', url);
+  }
+
   const topics = new Map([
     ['property', ['უძრავი ქონება', 'Real estate']],
     ['investment', ['საინვესტიციო ბაზარი', 'Investment market']],
@@ -24,7 +36,7 @@
 
   function makeCard(story) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    card.href = 'news.html?article=' + story.slug;
+    card.href = 'news.html?article=' + sample.slug;
     const img = card.querySelector('img');
     const full = 'assets/' + story.image + '.webp';
     if (story.preview) {
@@ -44,7 +56,6 @@
     label(reader.querySelector('h1'), story.title);
     metadata(reader, story);
     reader.querySelector('.reading-cover img').src = 'assets/' + story.image + '.webp';
-    // Only the opened article mounts its blocks, images and media players.
     const content = document.getElementById('article-' + story.slug);
     reader.querySelector('.prose').append(content.content.cloneNode(true));
     const photos = Array.from(reader.querySelectorAll('[data-alt-en]'), img => [img, img.alt]);
@@ -76,7 +87,5 @@
     document.getElementById('home').append(reader);
   }
 
-  const opened = stories.find(story => story.slug === params.get('article'));
-  if (opened) showArticle(opened);
-  else location.replace(params.get('lang') === 'en' ? 'index.html?lang=en#news' : 'index.html#news');
+  showArticle(sample);
 })();

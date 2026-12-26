@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="news.css?v=23">
   <link rel="stylesheet" href="article-blocks.css?v=21">
   <script defer src="stories.js?v=21"></script>
-  <script defer src="news.js?v=23"></script>
+  <script defer src="news.js?v=25"></script>
   <script defer src="main.js?v=19"></script>
 </head>
 <body class="news-page" data-title-en="News — By Ekaterine">
@@ -91,16 +91,36 @@
       <div class="news-grid"></div>
     </section>
   </template>
-  <!-- Static front-end examples of the blocks inside each WordPress post. -->
+  <!-- All demo cards lead to this one example of a WordPress post. -->
   <template id="article-home-value">
-    <p data-en="When I show someone two similar houses, we often stay far longer at one of them. The buyer lingers on the terrace, steps into the garden and starts imagining where to set a table for friends. These moments say a great deal about what makes a house valuable to them.">როდესაც ორ მსგავს სახლს ვათვალიერებთ, ხშირად ერთში ბევრად მეტ დროს ვატარებთ. მყიდველი ტერასაზე ჩერდება, ეზოში გადის და უკვე წარმოიდგენს, სად გაშლის სუფრას მეგობრებისთვის. ასეთ დროს განსაკუთრებით კარგად ჩანს, რა ხდის სახლს მისთვის ღირებულს.</p>
-    <h2 class="wp-block-heading" data-en="The path from the kitchen to the garden">როგორ უკავშირდება სახლი ეზოს</h2>
+    <p class="has-drop-cap" data-en="When I show someone two similar houses, we often stay far longer at one of them. The buyer lingers on the terrace, steps into the garden and starts imagining where to set a table for friends. These moments say a great deal about what makes a house valuable to them.">როდესაც ორ მსგავს სახლს ვათვალიერებთ, ხშირად ერთში ბევრად მეტ დროს ვატარებთ. მყიდველი ტერასაზე ჩერდება, ეზოში გადის და უკვე წარმოიდგენს, სად გაშლის სუფრას მეგობრებისთვის. ასეთ დროს განსაკუთრებით კარგად ჩანს, რა ხდის სახლს მისთვის ღირებულს.</p>
+    <nav class="wp-block-table-of-contents" aria-label="სტატიის შინაარსი" data-label="In this article">
+      <h2 class="wp-block-heading" data-en="In this article">სტატიის შინაარსი</h2>
+      <ol>
+        <li><a href="#garden" data-en="The garden and terrace">ეზო და ტერასა</a></li>
+        <li><a href="#light" data-en="Natural light">ბუნებრივი განათება</a></li>
+        <li><a href="#surroundings" data-en="Street noise and privacy">ხმაური და სიმშვიდე</a></li>
+        <li><a href="#viewing" data-en="A viewing checklist">რა შევამოწმოთ დათვალიერებისას</a></li>
+        <li><a href="#compare" data-en="Comparing two houses">ორი სახლის შედარება</a></li>
+        <li><a href="#agreement" data-en="Agreeing on a handover date">გადაცემის თარიღი</a></li>
+        <li><a href="#questions" data-en="Common questions">ხშირი კითხვები</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="garden" class="wp-block-heading" data-en="The path from the kitchen to the garden">როგორ უკავშირდება სახლი ეზოს</h2>
     <p data-en="I like to walk from the kitchen to the garden. A few doors and a flight of stairs can make even breakfast outside feel like work. A small terrace just off the kitchen may get more use than a much larger garden reached only by walking around the house.">სახლში შესვლისას სამზარეულოდან ეზომდე გზას გავდივარ ხოლმე. თუ ამ გზაზე რამდენიმე კარი და კიბის საფეხურებია, გარეთ საუზმის გატანაც კი მოუხერხებელია. პატარა, სწორად განლაგებული ტერასა ზოგჯერ უფრო ხშირად გამოიყენება, ვიდრე დიდი ეზო, რომელშიც მხოლოდ სახლის შემოვლით ხვდებით.</p>
     <figure class="wp-block-image alignwide size-large reveal">
       <img src="assets/img/house.webp" loading="lazy" width="1024" height="682" alt="ხის სახლი ბაღში, მისაღებიდან ტერასაზე გასასვლელით" data-alt-en="Timber house with a level terrace opening onto a garden">
       <figcaption class="wp-element-caption" data-en="The living room, terrace and garden share a single level.">მისაღები, ტერასა და ეზო ერთ დონეზეა.</figcaption>
     </figure>
-    <h2 class="wp-block-heading" data-en="Light throughout the day">სინათლე დღის სხვადასხვა დროს</h2>
+    <figure class="wp-block-pullquote reveal">
+      <blockquote>
+        <p data-en="Where would you take your first cup of coffee in this house tomorrow morning?">ხვალ დილით ამ სახლში რომ გაიღვიძოთ, სად დალევდით პირველ ყავას?</p>
+        <cite data-en="A question I ask on viewings">კითხვა, რომელსაც დათვალიერებისას ვსვამ</cite>
+      </blockquote>
+    </figure>
+
+    <h2 id="light" class="wp-block-heading" data-en="Light throughout the day">სინათლე დღის სხვადასხვა დროს</h2>
     <p data-en="A living room filled with morning sunshine can feel entirely different towards evening. If you work from home, look at how the light falls on your desk. If the family gathers at the end of the day, come back for a second visit at that hour.">დილის მზით განათებული მისაღები საღამოს შეიძლება სრულიად სხვანაირი დაგხვდეთ. თუ სახლიდან მუშაობთ, დააკვირდით, როგორ ეცემა სინათლე სამუშაო მაგიდას. თუ ოჯახი დღის ბოლოს იკრიბება, მეორედ სწორედ ამ დროს ეწვიეთ სახლს.</p>
     <figure class="wp-block-gallery has-nested-images columns-2 is-cropped alignwide reveal">
       <figure class="wp-block-image">
@@ -126,38 +146,33 @@
         </tbody>
       </table>
     </figure>
-    <h2 class="wp-block-heading" data-en="A few minutes of quiet">რამდენად მშვიდია გარემო</h2>
-    <p><strong data-en="Pause the conversation for a few minutes outside.">ეზოში რამდენიმე წუთით საუბარი შეწყვიტეთ.</strong> <span data-en="Listen to the street, notice which windows overlook the garden and find a place where you would feel at ease sitting down. These details rarely show up in photographs, yet they often settle the choice.">მოუსმინეთ ქუჩას, დააკვირდით მეზობელი სახლების ფანჯრებს და ნახეთ, სად შეიძლება დასასვენებელი კუთხის მოწყობა. ეს დეტალები ფოტოებზე იშვიათად ჩანს, არჩევანის გაკეთებისას კი ხშირად გადამწყვეტია.</span></p>
-    <figure class="wp-block-pullquote reveal">
-      <blockquote>
-        <p data-en="Where would you take your first cup of coffee in this house tomorrow morning?">ხვალ დილით ამ სახლში რომ გაიღვიძოთ, სად დალევდით პირველ ყავას?</p>
-        <cite data-en="A question I ask on viewings">კითხვა, რომელსაც დათვალიერებისას ვსვამ</cite>
-      </blockquote>
+    <figure id="daylight" class="wp-block-video alignwide">
+      <video playsinline controls preload="metadata" width="1280" height="720" poster="assets/news/daylight.webp" src="assets/news/daylight.mp4" aria-label="ოთახში სინათლის ცვლილების ილუსტრაცია ხმის გარეშე" data-label="Silent illustration of light moving through a room"></video>
+      <figcaption class="wp-element-caption" data-en="From morning to evening, the patch of sunlight moves from the wall to the floor and back. A silent illustration.">დილიდან საღამომდე მზის შუქი კედლიდან იატაკზე ინაცვლებს და კვლავ კედელს უბრუნდება. ილუსტრაცია ხმის გარეშე.</figcaption>
     </figure>
-    <h2 class="wp-block-heading" data-en="Before you leave">სანამ სახლს დატოვებთ</h2>
+    <h3 class="wp-block-heading" data-en="From a viewing notebook">ჩანაწერი დათვალიერებიდან</h3>
+    <pre class="wp-block-verse" data-en="09:00    Light reaches the back wall.&#10;13:00    The balcony shades the desk.&#10;18:00    The last patch of sun rests on the armchair.">09:00    შუქი უკანა კედლამდე აღწევს.
+13:00    მაგიდას აივნის ჩრდილი ფარავს.
+18:00    მზის ბოლო სხივი სავარძელს ეცემა.</pre>
+
+    <h2 id="surroundings" class="wp-block-heading" data-en="A few minutes of quiet">რამდენად მშვიდია გარემო</h2>
+    <p><strong data-en="Pause the conversation for a few minutes outside.">ეზოში რამდენიმე წუთით საუბარი შეწყვიტეთ.</strong> <span data-en="Listen to the street, notice which windows overlook the garden and find a place where you would feel at ease sitting down. These details rarely show up in photographs, yet they often settle the choice.">მოუსმინეთ ქუჩას, დააკვირდით მეზობელი სახლების ფანჯრებს და ნახეთ, სად შეიძლება დასასვენებელი კუთხის მოწყობა. ეს დეტალები ფოტოებზე იშვიათად ჩანს, არჩევანის გაკეთებისას კი ხშირად გადამწყვეტია.</span></p>
+    <figure class="wp-block-audio">
+      <audio controls preload="metadata" src="assets/news/street.mp3" aria-label="დილის ქუჩის ხმები" data-label="A street in the morning"></audio>
+      <figcaption class="wp-element-caption" data-en="Sound example · Birds and a passing car on a quiet street. Created for this article.">ხმოვანი მაგალითი · ჩიტების ჭიკჭიკი და გამვლელი მანქანის ხმა. შექმნილია სტატიისთვის.</figcaption>
+    </figure>
+
+    <h2 id="viewing" class="wp-block-heading" data-en="Before you leave">სანამ სახლს დატოვებთ</h2>
     <ul class="wp-block-list">
       <li data-en="Open a window in the bedroom and listen to the street.">გააღეთ საძინებლის ფანჯარა და მოუსმინეთ ქუჩას.</li>
-      <li data-en="Sit where you would put the dining table and check the view.">დაჯექით იქ, სადაც სასადილო მაგიდას დადგამდით და გაიხედეთ ფანჯრიდან.</li>
+      <li><span data-en="Sit where you would put the dining table.">დაჯექით იქ, სადაც სასადილო მაგიდას დადგამდით.</span>
+        <ul class="wp-block-list">
+          <li data-en="What can you see through the window?">რა ჩანს ფანჯრიდან?</li>
+          <li data-en="Is there enough room to walk behind the chairs?">რჩება თუ არა სკამების უკან გასასვლელი?</li>
+        </ul>
+      </li>
       <li data-en="Ask to come back at the time you usually get home.">მეორე ვიზიტი იმ საათისთვის დაგეგმეთ, როცა ჩვეულებრივ სახლში ბრუნდებით.</li>
     </ul>
-    <details class="wp-block-details">
-      <summary data-en="How can I compare two houses after a viewing?">როგორ შევადარო ორი სახლი ერთმანეთს?</summary>
-      <p data-en="Choose three daily routines and write down how you would manage each in both homes. Keep a photo beside each note.">აირჩიეთ სამი ყოველდღიური საქმე. თითოეულზე ჩაინიშნეთ, როგორ გააკეთებდით მას ორივე სახლში. ჩანაწერებს შესაბამისი ფოტოებიც დაურთეთ.</p>
-    </details>
-    <details class="wp-block-details">
-      <summary data-en="What if I can only visit once?">თუ მეორედ მისვლას ვერ ვახერხებ?</summary>
-      <p><span data-en="Ask the owner for a short video at a different time of day. You can also read about ">სთხოვეთ მესაკუთრეს, დღის სხვა მონაკვეთში მოკლე ვიდეო გადაიღოს. ასევე წაიკითხეთ, </span><a href="news.html?article=light" data-en="observing daylight indoors">როგორ დავაკვირდეთ ბუნებრივ განათებას ბინაში</a>.</p>
-    </details>
-    <div class="wp-block-buttons is-layout-flex">
-      <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="index.html#properties" data-en="View properties">ობიექტების ნახვა</a></div>
-      <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="index.html#contact" data-en="Get in touch">დამიკავშირდით</a></div>
-    </div>
-  </template>
-
-  <template id="article-keys">
-    <p data-en="Everyone looks forward to getting the keys. Before handover, I keep a short checklist on my phone so the excitement of moving in does not sweep the small details aside.">ბინის ჩაბარების დღეს გასაღების მიღებას ყველა მოუთმენლად ელის. შეხვედრამდე ტელეფონში მოკლე სიას ვინახავ, რომ ამ სიხარულში პატარა, მაგრამ მნიშვნელოვანი დეტალები არ გამომრჩეს.</p>
-    <h2 class="wp-block-heading" data-en="One room at a time">ერთი ოთახი მეორის მიყოლებით</h2>
-    <p data-en="Start at the front door and follow a single route through the apartment. Open the windows, try the door locks and switch on the lights. For anything that needs attention, take a close-up and a wider photograph so you can find the exact spot again.">დაიწყეთ შესასვლელიდან და ბინა ერთი მიმართულებით შემოიარეთ. გააღეთ ფანჯრები, გამოსცადეთ კარის საკეტები, ჩართეთ განათება. თუ რამე შესასწორებელია, გადაიღეთ როგორც დეტალი, ისე მთელი კედელი, რომ მოგვიანებით ადგილი ადვილად ამოიცნოთ.</p>
     <div class="wp-block-media-text alignwide is-stacked-on-mobile has-background">
       <figure class="wp-block-media-text__media">
         <img src="assets/img/renovation.webp" width="1024" height="682" alt="ბინის გეგმა და მოსაპირკეთებელი მასალების ნიმუშები" data-alt-en="An apartment plan next to samples of the interior finishes" loading="lazy">
@@ -171,30 +186,52 @@
         </ol>
       </div>
     </div>
-    <h2 class="wp-block-heading" data-en="What stays behind">რა რჩება ბინაში</h2>
-    <p data-en="Compare appliances, cabinets, curtains and light fittings with the list you agreed on. Collect the manuals for built-in appliances in one place and take a photograph of each meter reading.">სამზარეულოს ტექნიკა, კარადები, ფარდები და სანათები წინასწარ შედგენილ ჩამონათვალს შეადარეთ. ჩაშენებული ტექნიკის ინსტრუქციები ერთ ადგილას შეაგროვეთ. ამავე დროს შეგიძლიათ მრიცხველების ჩვენებებიც გადაიღოთ.</p>
     <blockquote class="wp-block-quote">
       <p data-en="I take the first photograph from the doorway. That way I always know which room the next few pictures belong to.">პირველ ფოტოს ოთახის კარიდან ვიღებ. ასე ყოველთვის ვიცი, რომელ ოთახს ეკუთვნის მომდევნო რამდენიმე კადრი.</p>
       <cite data-en="Ekaterine Tchigladze">ეკატერინე ჭიღლაძე</cite>
     </blockquote>
-    <h2 class="wp-block-heading" data-en="One last walk">ბოლო შემოვლა</h2>
-    <p data-en="Walk from the building entrance back to the apartment on your own. You might need a lift fob, a garage remote or a key to a storage room as well as the front door key. Try each one before you leave.">ბოლოს თავად გაიარეთ გზა სადარბაზოდან ბინამდე. კარის გასაღების გარდა, შესაძლოა გჭირდებოდეთ ლიფტის ჩიპი, პარკინგის პულტი ან სათავსოს გასაღები. თითოეული ადგილზე მოსინჯეთ.</p>
-    <div class="wp-block-file">
-      <a href="output/pdf/handover.pdf" target="_blank" rel="noopener"><span data-en="Apartment handover checklist">ბინის ჩაბარების სია</span><small data-en="PDF · 1 page · KA / EN">PDF · 1 გვერდი · KA / EN</small></a>
-      <a class="wp-block-file__button wp-element-button" href="output/pdf/handover.pdf" download data-en="Download">ჩამოტვირთვა</a>
-    </div>
-  </template>
 
-  <template id="article-course">
-    <p data-en="What happens when one person is talking about the price while the other is worried about moving day? We open our new course for brokers with this very situation.">რა ხდება მაშინ, როცა ერთი მხარე ფასზე საუბრობს, მეორეს კი ყველაზე მეტად გადასვლის თარიღი ადარდებს? ბროკერებისთვის განკუთვნილ ახალ კურსს სწორედ ასეთი სიტუაციის განხილვით ვიწყებთ.</p>
-    <h2 class="wp-block-heading" data-en="The first conversation">პირველი საუბარი</h2>
-    <p data-en="Participants work in pairs, one playing the owner and one the broker. After a short conversation, both write down the owner’s most important consideration. Comparing the two answers often shows exactly where one more question would have helped.">მონაწილეები წყვილებად მუშაობენ. ერთი მათგანი მესაკუთრის როლს ირგებს, მეორე კი ბროკერისას. ხანმოკლე საუბრის შემდეგ ორივე წერს, რა იყო მესაკუთრისთვის მთავარი. პასუხების შედარება ხშირად გვაჩვენებს, სად დაგვაკლდა ერთი დამატებითი კითხვა.</p>
+    <h2 id="compare" class="wp-block-heading" data-en="How do two similar houses compare?">როგორ შევადაროთ ორი მსგავსი სახლი</h2>
+    <p><span data-en="Before you compare prices, distinguish between">ფასების შედარებამდე გაარჩიეთ, რა არის თქვენთვის</span> <mark data-en="what you need">აუცილებელი</mark> <span data-en="and what you would simply like to have.">და რა იქნებოდა სასურველი.</span></p>
+    <dl class="wp-block-description-list">
+      <dt class="wp-block-description-term" data-en="Essential">აუცილებელი პირობა</dt>
+      <dd class="wp-block-description-detail" data-en="A bedroom overlooking a quiet courtyard.">საძინებელი, რომლის ფანჯარაც მშვიდ ეზოში გადის.</dd>
+      <dt class="wp-block-description-term" data-en="Nice to have">სასურველი პირობა</dt>
+      <dd class="wp-block-description-detail" data-en="A separate utility room for laundry and storage.">ცალკე ოთახი სარეცხი მანქანისა და ნივთების შესანახად.</dd>
+    </dl>
+    <figure class="wp-block-table is-style-stripes">
+      <table>
+        <thead>
+          <tr><th scope="col" data-en="Feature">მახასიათებელი</th><th scope="col" data-en="House A">სახლი A</th><th scope="col" data-en="House B">სახლი B</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-en="Floor area">ფართობი</th><td data-en="80 m²">80 მ²</td><td data-en="80 m²">80 მ²</td></tr>
+          <tr><th scope="row" data-en="Walk to metro">მეტრომდე</th><td data-en="6 min">6 წუთი</td><td data-en="11 min">11 წუთი</td></tr>
+          <tr><th scope="row" data-en="Windows face">ხედი</th><td data-en="Courtyard">ეზო</td><td data-en="Street">ქუჩა</td></tr>
+          <tr><th scope="row" data-en="Parking">პარკინგი</th><td data-en="Included">შედის ფასში</td><td data-en="Extra">ცალკე</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="wp-element-caption"><span data-en="Two sample houses">ორი სახლის შედარების მაგალითი</span><sup class="fn" id="comparison"><a href="#example-note" aria-label="შენიშვნა 1" data-label="Footnote 1">1</a></sup></figcaption>
+    </figure>
+    <figure class="wp-block-embed wp-has-aspect-ratio wp-embed-aspect-16-9 alignwide">
+      <div class="wp-block-embed__wrapper">
+        <iframe src="assets/news/walks.svg" title="A, B → M" aria-label="ორი სახლიდან მეტრომდე მიმავალი გზების სქემა" data-label="Walking routes from both houses to the metro" width="960" height="540"></iframe>
+      </div>
+      <figcaption class="wp-element-caption" data-en="Illustrative routes to the metro. The walk from A takes 6 minutes. The detour to the crossing from B makes it 11 minutes.">A სახლიდან მეტრომდე ფეხით 6 წუთია. B სახლიდან გადასასვლელამდე შემოვლა გიწევთ და გზას 11 წუთი სჭირდება.</figcaption>
+    </figure>
+    <ol class="wp-block-footnotes">
+      <li id="example-note"><span data-en="The table illustrates a way to compare homes. It does not describe current listings.">ცხრილში მოცემული მონაცემები მაგალითისთვისაა და კონკრეტულ გასაყიდ სახლებს არ აღწერს.</span> <a href="#comparison" aria-label="ცხრილთან დაბრუნება" data-label="Return to table">↩</a></li>
+    </ol>
+    <hr class="wp-block-separator is-style-dots">
+
+    <h2 id="agreement" class="wp-block-heading" data-en="When can you move in?">როდის შეძლებთ გადასვლას?</h2>
+    <p data-en="Once you have chosen a house, ask when the owner can hand over the keys. A few extra days might save one of you a second move.">როცა სახლს შეარჩევთ, მესაკუთრეს ჰკითხეთ, როდის შეძლებს გასაღების გადმოცემას. ზოგჯერ რამდენიმე დღით მოცდა ერთ-ერთ მხარეს დროებითი ბინის დაქირავებას აარიდებს.</p>
     <div class="wp-block-group has-background">
       <h3 class="wp-block-heading" data-en="One conversation, two perspectives">ერთი საუბარი, ორი ხედვა</h3>
       <div class="wp-block-columns is-layout-flex">
         <div class="wp-block-column">
           <h4 class="wp-block-heading" data-en="Owner">მესაკუთრე</h4>
-          <p data-en="I can agree to the price, but I need to stay in the apartment until the end of the month.">ფასზე თანახმა ვარ, თუმცა თვის ბოლომდე ბინაში დარჩენა მჭირდება.</p>
+          <p data-en="I can agree to the price, but I need to stay in the house until the end of the month.">ფასზე თანახმა ვარ, თუმცა თვის ბოლომდე სახლში დარჩენა მჭირდება.</p>
         </div>
         <div class="wp-block-column">
           <h4 class="wp-block-heading" data-en="Broker">ბროკერი</h4>
@@ -202,14 +239,14 @@
         </div>
       </div>
     </div>
-    <h2 class="wp-block-heading" data-en="Presenting an offer">როგორ წარვადგინოთ შეთავაზება</h2>
-    <p data-en="We present the same offer over the phone and then in writing. Together we listen for the phrases that make the terms clear and the ones two people might understand differently.">ერთსა და იმავე შეთავაზებას ჯერ ტელეფონით, შემდეგ წერილობით ვაცნობთ მეორე მხარეს. ერთად ვაკვირდებით, რომელი ფორმულირებაა გასაგები და სად შეიძლება ორ ადამიანს ერთი ფრაზა სხვადასხვანაირად ესმოდეს.</p>
     <h3 class="wp-block-heading" data-en="A note for the next call">ჩანაწერი შემდეგი ზარისთვის</h3>
     <pre class="wp-block-preformatted" data-en="Agreed        Price and handover date&#10;Still open    Furniture list&#10;Next call     Friday, 11:00">შეთანხმდა     ფასი და გადაცემის თარიღი
 დასაზუსტებელია  ავეჯის ჩამონათვალი
 შემდეგი ზარი    პარასკევი, 11:00</pre>
-    <h2 class="wp-block-heading" data-en="Putting it into practice">პრაქტიკული სავარჯიშო</h2>
-    <p data-en="In the final session, participants swap roles. By the end of the conversation each person should be able to give a short account of what the parties agreed on and which questions remain open.">ბოლო შეხვედრაზე მონაწილეები როლებს ცვლიან. საუბრის დასრულებისას თითოეულმა უნდა შეძლოს მოკლედ ჩამოაყალიბოს, რაზე შეთანხმდნენ მხარეები და რა საკითხი დარჩა ღია.</p>
+    <div class="wp-block-file">
+      <a href="output/pdf/handover.pdf" target="_blank" rel="noopener"><span data-en="Apartment handover checklist">ბინის ჩაბარების სია</span><small data-en="PDF · 1 page · KA / EN">PDF · 1 გვერდი · KA / EN</small></a>
+      <a class="wp-block-file__button wp-element-button" href="output/pdf/handover.pdf" download data-en="Download">ჩამოტვირთვა</a>
+    </div>
     <div class="wp-block-cover alignwide has-custom-content-position is-position-bottom-left reveal">
       <span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span>
       <img class="wp-block-cover__image-background" src="assets/news/portfolio.webp" alt="" width="1536" height="1024" loading="lazy">
@@ -220,119 +257,19 @@
         </div>
       </div>
     </div>
-  </template>
 
-  <template id="article-neighbourhood">
-    <p data-en="On a map, two buildings look almost adjacent. From one, a quiet street leads down to the metro. From the other, you need to cross a busy road. Measuring distance on a map will miss that distinction.">რუკაზე ორი კორპუსი თითქმის გვერდიგვერდ დგას. პირველიდან მეტრომდე მშვიდი ქუჩით ჩადიხართ, მეორიდან კი დატვირთული გზის გადაკვეთა გიწევთ. ამ განსხვავებას რუკაზე მანძილის გაზომვით ვერ დაინახავთ.</p>
-    <h2 class="wp-block-heading" data-en="Choosing what to compare">რას ვადარებთ ერთმანეთს</h2>
-    <p data-en="Choose homes with a similar size, room count and condition. Note separately whether parking, furniture or storage is included in the price. Sometimes that list explains part of the difference.">აირჩიეთ ორი ბინა, რომლებსაც მსგავსი ფართობი, ოთახების რაოდენობა და მდგომარეობა აქვს. ცალკე ჩაინიშნეთ, ფასში შედის თუ არა ავეჯი, პარკინგი ან სათავსო. ზოგჯერ სხვაობის ნაწილი სწორედ ამ ჩამონათვალში ჩანს.</p>
-    <figure class="wp-block-table is-style-stripes">
-      <table>
-        <thead>
-          <tr><th scope="col" data-en="Feature">მახასიათებელი</th><th scope="col" data-en="Apartment A">ბინა A</th><th scope="col" data-en="Apartment B">ბინა B</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row" data-en="Floor area">ფართობი</th><td data-en="80 m²">80 მ²</td><td data-en="80 m²">80 მ²</td></tr>
-          <tr><th scope="row" data-en="Walk to metro">მეტრომდე</th><td data-en="6 min">6 წუთი</td><td data-en="11 min">11 წუთი</td></tr>
-          <tr><th scope="row" data-en="Windows face">ხედი</th><td data-en="Courtyard">ეზო</td><td data-en="Street">ქუჩა</td></tr>
-          <tr><th scope="row" data-en="Parking">პარკინგი</th><td data-en="Included">შედის ფასში</td><td data-en="Extra">ცალკე</td></tr>
-        </tbody>
-      </table>
-      <figcaption class="wp-element-caption"><span data-en="Two sample apartments">ორი პირობითი ბინის შედარება</span><sup class="fn" id="comparison"><a href="#example-note" aria-label="შენიშვნა 1" data-label="Footnote 1">1</a></sup></figcaption>
-    </figure>
-    <h2 class="wp-block-heading" data-en="Walk the everyday route">გაიარეთ ყოველდღიური მარშრუტი</h2>
-    <p data-en="Walk from the entrance to the nearest shop. Notice the pavement, the slope and the way into the courtyard. The same walk can feel quite different on a weekday morning and at the weekend.">შესასვლელიდან უახლოეს მაღაზიამდე ფეხით მიდით. დააკვირდით ტროტუარს, აღმართს და ეზოს შესასვლელს. ერთი და იგივე მარშრუტი სამუშაო დღის დილასა და უქმეებზე განსხვავებულ შთაბეჭდილებას ტოვებს.</p>
-    <figure class="wp-block-embed wp-has-aspect-ratio wp-embed-aspect-16-9 alignwide">
-      <div class="wp-block-embed__wrapper">
-        <iframe src="assets/news/walks.svg" title="A, B → M" aria-label="ორი ბინიდან მეტრომდე მიმავალი გზების სქემა" data-label="Walking routes from both apartments to the metro" width="960" height="540"></iframe>
-      </div>
-      <figcaption class="wp-element-caption" data-en="Illustrative routes to the metro. The walk from A takes 6 minutes. The detour to the crossing from B makes it 11 minutes.">მეტრომდე მისასვლელი გზების სქემა. A ბინიდან ფეხით 6 წუთია საჭირო, B ბინიდან კი გადასასვლელამდე შემოვლითი გზის გამო 11 წუთი.</figcaption>
-    </figure>
-    <h2 class="wp-block-heading" data-en="Outside the window">ფანჯრის მეორე მხარეს</h2>
-    <p data-en="Even in one building, a street-facing home and a courtyard apartment may differ in light and noise. Write a sentence about the view from each flat. The next day it will bring back more than the address alone.">იმავე სახლში ქუჩისა და ეზოს მხარეს მდებარე ბინებიც კი ხშირად განსხვავდება ხმაურითა და განათებით. შედარებისას თითოეული ბინის ხედს ერთი წინადადება დაუთმეთ. მეორე დღეს ეს ჩანაწერი უფრო მეტს გაგახსენებთ, ვიდრე მისამართი.</p>
-    <ol class="wp-block-footnotes">
-      <li id="example-note"><span data-en="The table illustrates a way to compare homes. It does not describe current listings.">ცხრილში მოცემული მონაცემები მაგალითისთვისაა და კონკრეტულ გასაყიდ ბინებს არ აღწერს.</span> <a href="#comparison" aria-label="ცხრილთან დაბრუნება" data-label="Return to table">↩</a></li>
-    </ol>
-  </template>
-
-  <template id="article-light">
-    <p class="has-drop-cap" data-en="When we visit an apartment in old Tbilisi, it is tempting to head straight for the balcony. I like to pause at the back of the room first. From there you can see how far the daylight reaches.">ძველ თბილისში ბინის სანახავად მისულებს ხშირად პირდაპირ აივანზე გვინდა გასვლა. მე ჯერ ოთახის სიღრმეში ვჩერდები. იქიდან უკეთ ჩანს, სადამდე აღწევს დღის სინათლე.</p>
-    <h2 class="wp-block-heading" data-en="Window and balcony">ფანჯარა და აივანი</h2>
-    <p data-en="A deep balcony makes welcome shade in summer. Notice the height of the window and the depth of the balcony, then look into the next room. Sometimes a small window brings in more light than a pair of tall glazed doors.">გრძელი აივანი ზაფხულში ჩრდილს ქმნის. დააკვირდით, რა სიმაღლეზეა ფანჯრის ზედა კიდე და რამდენად ღრმაა აივანი. მეზობელ ოთახშიც შეიხედეთ. ზოგჯერ პატარა ფანჯრიდან მეტი სინათლე შემოდის, ვიდრე დიდი შემინული კარიდან.</p>
-    <figure class="wp-block-video alignwide">
-      <video playsinline controls preload="metadata" width="1280" height="720" poster="assets/news/daylight.webp" src="assets/news/daylight.mp4" aria-label="ოთახში სინათლის ცვლილების ილუსტრაცია ხმის გარეშე" data-label="Silent illustration of light moving through a room"></video>
-      <figcaption class="wp-element-caption" data-en="From morning to evening, the patch of sunlight moves from the wall to the floor and back. A silent illustration.">დილიდან საღამომდე მზის შუქი კედლიდან იატაკზე ინაცვლებს და კვლავ კედელს უბრუნდება. ილუსტრაცია ხმის გარეშე.</figcaption>
-    </figure>
-    <h2 class="wp-block-heading" data-en="Colours in the courtyard">ეზოს ფერები</h2>
-    <p data-en="Light reflected from a pale wall can softly illuminate a room facing the courtyard. If a mature tree stands outside, imagine how the room will change when the leaves return in spring.">ღია ფერის კედლიდან არეკლილი შუქი ეზოს მხარეს მდებარე ოთახს რბილად ანათებს. თუ ფანჯარასთან დიდი ხეა, წარმოიდგინეთ, როგორ შეიცვლება ოთახი გაზაფხულზე, როცა ხე შეიფოთლება.</p>
-    <hr class="wp-block-separator is-style-dots">
-    <h3 class="wp-block-heading" data-en="From a viewing notebook">ჩანაწერი დათვალიერებიდან</h3>
-    <pre class="wp-block-verse" data-en="09:00    Light reaches the back wall.&#10;13:00    The balcony shades the desk.&#10;18:00    The last patch of sun rests on the armchair.">09:00    შუქი უკანა კედლამდე აღწევს.
-13:00    მაგიდას აივნის ჩრდილი ფარავს.
-18:00    მზის ბოლო სხივი სავარძელს ეცემა.</pre>
-    <h2 class="wp-block-heading" data-en="The second visit">მეორე სტუმრობა</h2>
-    <p data-en="Come back at another hour. Stand where you would put your armchair or desk. It becomes much easier to tell which room you would choose to spend time in.">ბინა მეორედ სხვა დროს ნახეთ. ზუსტად იმ ადგილას დადექით, სადაც სავარძელს ან სამუშაო მაგიდას დადგამდით. ასე უფრო ადვილად მიხვდებით, რომელ ოთახში ისურვებდით დროის გატარებას.</p>
-    <p><span data-en="When you are looking at a house, consider ">თუ კერძო სახლს ათვალიერებთ, დააკვირდით იმასაც, </span><a href="news.html?article=home-value" data-en="how the terrace and garden affect the way you live">როგორ უკავშირდება მისაღები ეზოსა და ტერასას</a>.</p>
-  </template>
-
-  <template id="article-first-meeting">
-    <p data-en="At a first meeting I sometimes learn more by asking about a client’s current home than by discussing an ideal apartment. Everyday habits tell us where to look first.">პირველ შეხვედრაზე ზოგჯერ უფრო მეტს ვიგებ კლიენტის ამჟამინდელ სახლზე საუბრით, ვიდრე სასურველი ბინის აღწერით. ყოველდღიური ჩვევები ყველაზე ზუსტად გვკარნახობს, რას მივაქციოთ ყურადღება.</p>
-    <nav class="wp-block-table-of-contents" aria-label="სტატიის შინაარსი" data-label="In this article">
-      <h2 class="wp-block-heading" data-en="Three questions for our first meeting">სამი კითხვა პირველი შეხვედრისთვის</h2>
-      <ol>
-        <li><a href="#keep" data-en="What would you take with you?">რას წაიღებდით თან?</a></li>
-        <li><a href="#change" data-en="What would you change?">რას შეცვლიდით?</a></li>
-        <li><a href="#compromise" data-en="Where is there room to compromise?">რის დათმობას შეძლებდით?</a></li>
-      </ol>
-    </nav>
-    <h2 class="wp-block-heading" id="keep" data-en="What would you take with you?">რას წაიღებდით თან?</h2>
-    <p data-en="It might be the long table where your family gathers on Sundays, or a quiet corner for morning coffee. Those answers help me spot the space you need when I first look at a floor plan.">შეიძლება ეს იყოს დიდი მაგიდა, სადაც ოჯახი კვირაობით იკრიბება, ან ჩუმი კუთხე დილის ყავისთვის. ასეთი პასუხები მეხმარება, ბინის გეგმაზე თავიდანვე დავინახო თქვენთვის მნიშვნელოვანი სივრცე.</p>
-    <figure class="wp-block-image alignwide reveal">
-      <img src="assets/img/terrace.webp" width="1672" height="941" loading="lazy" alt="დასასვენებელი კუთხე ტერასაზე" data-alt-en="A quiet seating area on a terrace">
-    </figure>
-    <h2 class="wp-block-heading" id="change" data-en="What would you change?">რას შეცვლიდით?</h2>
-    <p data-en="If street noise bothers you, we will pay particular attention to the position of the bedroom. If storage is a daily problem, a well-planned utility space might be more useful than an extra room.">თუ ყველაზე მეტად ქუჩის ხმაური გაწუხებთ, ძიებისას ყურადღებას საძინებლის მდებარეობას დავუთმობთ. თუ სახლში ნივთების შენახვა გიჭირთ, შესაძლოა დამატებით ოთახზე მეტად კარგად დაგეგმილი სათავსო გამოგადგეთ.</p>
-    <dl class="wp-block-description-list">
-      <dt class="wp-block-description-term" data-en="Essential">აუცილებელი პირობა</dt>
-      <dd class="wp-block-description-detail" data-en="A bedroom overlooking a quiet courtyard.">საძინებელი, რომლის ფანჯარაც მშვიდ ეზოში გადის.</dd>
-      <dt class="wp-block-description-term" data-en="Nice to have">სასურველი პირობა</dt>
-      <dd class="wp-block-description-detail" data-en="A separate utility room for laundry and storage.">ცალკე ოთახი სარეცხი მანქანისა და ნივთების შესანახად.</dd>
-    </dl>
-    <h2 class="wp-block-heading" id="compromise" data-en="Where is there room to compromise?">რის დათმობას შეძლებდით?</h2>
-    <p><span data-en="At the end of the meeting we agree on">შეხვედრის ბოლოს ერთად ვარჩევთ</span> <mark data-en="two essentials">ორ აუცილებელ პირობას</mark> <span data-en="and one point where there is room to be flexible. After the first viewing we look at that list again and refine it together.">და ერთ საკითხს, რომელზეც მოქნილობა შეგვიძლია. პირველივე დათვალიერების შემდეგ ამ სიას ვუბრუნდებით და საჭიროების შემთხვევაში ვაზუსტებთ.</span></p>
+    <h2 id="questions" class="wp-block-heading" data-en="Common questions">ხშირი კითხვები</h2>
+    <details class="wp-block-details">
+      <summary data-en="How can I compare two houses after a viewing?">როგორ შევადარო ორი სახლი ერთმანეთს?</summary>
+      <p data-en="Choose three daily routines and write down how you would manage each in both homes. Keep a photo beside each note.">აირჩიეთ სამი ყოველდღიური საქმე. თითოეულზე ჩაინიშნეთ, როგორ გააკეთებდით მას ორივე სახლში. ჩანაწერებს შესაბამისი ფოტოებიც დაურთეთ.</p>
+    </details>
+    <details class="wp-block-details">
+      <summary data-en="What if I can only visit once?">თუ მეორედ მისვლას ვერ ვახერხებ?</summary>
+      <p><span data-en="Ask the owner to film the room at another time of day. Compare the light with what you saw on your visit, as in this">სთხოვეთ მესაკუთრეს, დღის სხვა მონაკვეთში ოთახის მოკლე ვიდეო გადაიღოს. დააკვირდით, როგორ იცვლება განათება, როგორც ამ</span> <a href="#daylight" data-en="short video">ვიდეოში</a>.</p>
+    </details>
     <div class="wp-block-buttons is-layout-flex">
-      <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="index.html#contact" data-en="Arrange a meeting">შეხვედრის დაგეგმვა</a></div>
-    </div>
-  </template>
-
-  <template id="article-street">
-    <p data-en="I often start a commercial viewing on the opposite side of the street. A few steps back give me a sense of what someone visiting for the first time will see.">კომერციული ფართის დათვალიერებას ხშირად ქუჩის მოპირდაპირე მხრიდან ვიწყებ. რამდენიმე ნაბიჯით უკან დახევისას ვხედავ, როგორ ხვდება შენობა პირველად მოსულ ადამიანს.</p>
-    <h2 class="wp-block-heading" data-en="The approach">საიდან მოდის სტუმარი</h2>
-    <p data-en="Approach from each direction. The entrance might be visible from far away on one side and hidden behind a tree or bus stop on the other. Note where you first notice the door.">ფართს ორი სხვადასხვა მხრიდან მიუახლოვდით. ერთ მხარეს შესასვლელი შეიძლება შორიდანვე ჩანდეს, მეორეზე კი ხე ან გაჩერება ეფარებოდეს. ჩაინიშნეთ ადგილი, საიდანაც კარი პირველად შენიშნეთ.</p>
-    <figure class="wp-block-image alignwide">
-      <img src="assets/img/city.webp" width="900" height="702" alt="განათებული ვიტრინები საცხოვრებელი სახლის პირველ სართულზე" data-alt-en="Lit shopfronts below apartments on a city street" loading="lazy">
-      <figcaption class="wp-element-caption" data-en="Street lighting can change how easy it is to spot an entrance.">ქუჩის განათება გავლენას ახდენს იმაზე, თუ რამდენად ადვილად შეამჩნევთ შესასვლელს.</figcaption>
-    </figure>
-    <h2 class="wp-block-heading" data-en="A day on the street">რა ხდება დღის განმავლობაში</h2>
-    <p data-en="Morning commuters may fill the street on their way to work, while local families take an evening stroll there. Return during the hours when you expect to welcome visitors.">დილით ქუჩას შეიძლება ოფისისკენ მიმავალი ხალხი ავსებდეს, საღამოს კი იქვე მცხოვრები ოჯახები სეირნობდნენ. დაბრუნდით იმ საათებში, როცა თქვენი სტუმრების მიღებას აპირებთ.</p>
-    <figure class="wp-block-audio">
-      <audio controls preload="metadata" src="assets/news/street.mp3" aria-label="დილის ქუჩის ხმები" data-label="A street in the morning"></audio>
-      <figcaption class="wp-element-caption" data-en="Sound example · Birds and a passing car on a quiet street. Created for this article.">ხმოვანი მაგალითი · ჩიტების ჭიკჭიკი და გამვლელი მანქანის ხმა. შექმნილია სტატიისთვის.</figcaption>
-    </figure>
-    <h2 class="wp-block-heading" data-en="From the door to the first room">შესასვლელიდან პირველ ოთახამდე</h2>
-    <p data-en="Imagine arriving without directions. How easily can you find the entrance, where do you pause after opening the door, and can you see where someone will greet you? These questions open my notes on each space.">წარმოიდგინეთ, რომ მისამართზე პირველად მიხვედით. რამდენად ადვილად პოულობთ შესასვლელს, სად ჩერდებით კარის გაღების შემდეგ და ხედავთ თუ არა ადგილს, სადაც დაგხვდებიან? ამ კითხვებით იწყება ჩემი ჩანაწერი თითოეულ ფართზე.</p>
-    <div class="wp-block-group has-background">
-      <h3 class="wp-block-heading" data-en="Try it with a first-time visitor">სცადეთ სტუმართან ერთად</h3>
-      <ol class="wp-block-list">
-        <li data-en="Send a friend the address without directions.">მეგობარს მხოლოდ მისამართი გაუგზავნეთ.</li>
-        <li><span data-en="When they arrive, ask two questions.">მოსვლისას ორი რამ ჰკითხეთ.</span>
-          <ul class="wp-block-list">
-            <li data-en="Where did you first notice the sign?">საიდან შენიშნე აბრა პირველად?</li>
-            <li data-en="At which point did you hesitate?">სად შეყოვნდი გზის გასაგებად?</li>
-          </ul>
-        </li>
-        <li data-en="Walk the route once more together.">იგივე გზა ერთად გაიარეთ.</li>
-      </ol>
+      <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="index.html#properties" data-en="View properties">ობიექტების ნახვა</a></div>
+      <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="index.html#contact" data-en="Get in touch">დამიკავშირდით</a></div>
     </div>
   </template>
   <footer>
