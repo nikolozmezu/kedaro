@@ -112,11 +112,6 @@
       write('h2', heading);
       write('p', paragraph);
     }
-    if (selected !== 'all') {
-      const back = reader.querySelector('.back-link');
-      back.href = 'news.html?topic=' + selected;
-      label(back.querySelector('span'), ['უკან დაბრუნება', 'Back to news']);
-    }
     const more = stories.filter(item => item !== story)
       .sort((a, b) => Number(b.topic === story.topic) - Number(a.topic === story.topic))
       .slice(0, 3);
