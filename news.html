@@ -9,8 +9,8 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=24">
-  <link rel="stylesheet" href="news.css?v=23">
-  <link rel="stylesheet" href="article-blocks.css?v=21">
+  <link rel="stylesheet" href="news.css?v=26">
+  <link rel="stylesheet" href="article-blocks.css?v=26">
   <script defer src="stories.js?v=21"></script>
   <script defer src="news.js?v=25"></script>
   <script defer src="main.js?v=19"></script>
@@ -97,6 +97,7 @@
     <nav class="wp-block-table-of-contents" aria-label="სტატიის შინაარსი" data-label="In this article">
       <h2 class="wp-block-heading" data-en="In this article">სტატიის შინაარსი</h2>
       <ol>
+        <li><a href="#headings" data-en="Heading styles (H1–H6)">სათაურების ნიმუშები (H1–H6)</a></li>
         <li><a href="#garden" data-en="The garden and terrace">ეზო და ტერასა</a></li>
         <li><a href="#light" data-en="Natural light">ბუნებრივი განათება</a></li>
         <li><a href="#surroundings" data-en="Street noise and privacy">ხმაური და სიმშვიდე</a></li>
@@ -107,8 +108,20 @@
       </ol>
     </nav>
 
+    <div id="headings" class="wp-block-group heading-samples" role="group" aria-label="სათაურების ნიმუშები" data-label="Heading styles">
+      <!-- The article title is the page's H1. Preview its style without a second top-level heading. -->
+      <div class="wp-block-heading is-style-h1" data-level="H1" data-en="A hilltop home">სახლი გორაზე</div>
+      <h2 class="wp-block-heading" data-level="H2" data-en="Garden and terrace">ეზო და ტერასა</h2>
+      <h3 class="wp-block-heading" data-level="H3" data-en="Outdoor living">დასვენების ზონა</h3>
+      <h4 class="wp-block-heading" data-level="H4" data-en="The dining area">სასადილო კუთხე</h4>
+      <h5 class="wp-block-heading" data-level="H5" data-en="Where to place the table">მაგიდის განლაგება</h5>
+      <h6 class="wp-block-heading" data-level="H6" data-en="Evening lighting">საღამოს განათება</h6>
+    </div>
+
     <h2 id="garden" class="wp-block-heading" data-en="The path from the kitchen to the garden">როგორ უკავშირდება სახლი ეზოს</h2>
-    <p data-en="I like to walk from the kitchen to the garden. A few doors and a flight of stairs can make even breakfast outside feel like work. A small terrace just off the kitchen may get more use than a much larger garden reached only by walking around the house.">სახლში შესვლისას სამზარეულოდან ეზომდე გზას გავდივარ ხოლმე. თუ ამ გზაზე რამდენიმე კარი და კიბის საფეხურებია, გარეთ საუზმის გატანაც კი მოუხერხებელია. პატარა, სწორად განლაგებული ტერასა ზოგჯერ უფრო ხშირად გამოიყენება, ვიდრე დიდი ეზო, რომელშიც მხოლოდ სახლის შემოვლით ხვდებით.</p>
+    <p><span data-en="When I visit a house, I like to walk">სახლის დათვალიერებისას ჯერ</span> <strong data-en="from the kitchen to the garden.">სამზარეულოდან ეზომდე</strong> <span data-en="A few doors and a flight of stairs can make even breakfast outside feel like work.">გავდივარ. თუ გზად რამდენიმე კარი უნდა გავაღო და კიბეც ჩავიარო, გარეთ საუზმის გატანაც კი მოუხერხებელია.</span></p>
+    <p data-en="A small terrace just off the kitchen often gets more use than a much larger garden you can only reach by walking around the house.">სამზარეულოსთან პატარა ტერასას ხშირად უფრო მეტად იყენებენ, ვიდრე დიდ ეზოს, რომელშიც მხოლოდ სახლის შემოვლით ხვდებიან.</p>
+    <p class="has-small-font-size"><a href="#viewing" data-en="Before you leave,">დათვალიერების ბოლოს</a> <span data-en="try the same walk again.">ეს გზა კიდევ ერთხელ გაიარეთ.</span> <em data-en="Could you carry a full tray comfortably?">რამდენად მარტივად გაივლიდით აქ სავსე ლანგრით?</em></p>
     <figure class="wp-block-image alignwide size-large reveal">
       <img src="assets/img/house.webp" loading="lazy" width="1024" height="682" alt="ხის სახლი ბაღში, მისაღებიდან ტერასაზე გასასვლელით" data-alt-en="Timber house with a level terrace opening onto a garden">
       <figcaption class="wp-element-caption" data-en="The living room, terrace and garden share a single level.">მისაღები, ტერასა და ეზო ერთ დონეზეა.</figcaption>
@@ -132,7 +145,7 @@
       <figcaption class="blocks-gallery-caption wp-element-caption" data-en="Morning light indoors and the last rays of sun on a terrace.">დილის შუქი მისაღებში და საღამოს მზე ტერასაზე.</figcaption>
     </figure>
     <h3 class="wp-block-heading" data-en="What to look for on a second visit">რას დავაკვირდეთ მეორე ვიზიტზე</h3>
-    <figure class="wp-block-table">
+    <figure id="table" class="wp-block-table">
       <table>
         <thead><tr>
           <th scope="col" data-en="Time">დრო</th>
@@ -202,14 +215,17 @@
     <figure class="wp-block-table is-style-stripes">
       <table>
         <thead>
-          <tr><th scope="col" data-en="Feature">მახასიათებელი</th><th scope="col" data-en="House A">სახლი A</th><th scope="col" data-en="House B">სახლი B</th></tr>
+          <tr><th scope="col" data-en="Feature">შედარება</th><th scope="col" data-en="House&nbsp;A">სახლი&nbsp;A</th><th scope="col" data-en="House&nbsp;B">სახლი&nbsp;B</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row" data-en="Floor area">ფართობი</th><td data-en="80 m²">80 მ²</td><td data-en="80 m²">80 მ²</td></tr>
-          <tr><th scope="row" data-en="Walk to metro">მეტრომდე</th><td data-en="6 min">6 წუთი</td><td data-en="11 min">11 წუთი</td></tr>
           <tr><th scope="row" data-en="Windows face">ხედი</th><td data-en="Courtyard">ეზო</td><td data-en="Street">ქუჩა</td></tr>
           <tr><th scope="row" data-en="Parking">პარკინგი</th><td data-en="Included">შედის ფასში</td><td data-en="Extra">ცალკე</td></tr>
+          <tr><th scope="row" data-en="Walk to metro">მეტრომდე</th><td data-en="6 min">6 წუთი</td><td data-en="11 min">11 წუთი</td></tr>
         </tbody>
+        <tfoot>
+          <tr><th scope="row" data-en="Metro round trip">მეტრომდე და უკან</th><td data-en="12 min">12 წუთი</td><td data-en="22 min">22 წუთი</td></tr>
+        </tfoot>
       </table>
       <figcaption class="wp-element-caption"><span data-en="Two sample houses">ორი სახლის შედარების მაგალითი</span><sup class="fn" id="comparison"><a href="#example-note" aria-label="შენიშვნა 1" data-label="Footnote 1">1</a></sup></figcaption>
     </figure>
@@ -267,7 +283,7 @@
       <summary data-en="What if I can only visit once?">თუ მეორედ მისვლას ვერ ვახერხებ?</summary>
       <p><span data-en="Ask the owner to film the room at another time of day. Compare the light with what you saw on your visit, as in this">სთხოვეთ მესაკუთრეს, დღის სხვა მონაკვეთში ოთახის მოკლე ვიდეო გადაიღოს. დააკვირდით, როგორ იცვლება განათება, როგორც ამ</span> <a href="#daylight" data-en="short video">ვიდეოში</a>.</p>
     </details>
-    <div class="wp-block-buttons is-layout-flex">
+    <div id="buttons" class="wp-block-buttons is-layout-flex">
       <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="index.html#properties" data-en="View properties">ობიექტების ნახვა</a></div>
       <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="index.html#contact" data-en="Get in touch">დამიკავშირდით</a></div>
     </div>
