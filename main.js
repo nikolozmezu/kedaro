@@ -1,5 +1,6 @@
 'use strict';
 
+const hero = document.querySelector('.hero');
 const header = document.querySelector('.masthead');
 const menuButton = header.querySelector('.menu-toggle');
 const menu = document.getElementById('menu');
@@ -24,7 +25,7 @@ document.addEventListener('focusin', event => {
   if (!header.contains(event.target)) toggleMenu(false);
 });
 document.addEventListener('click', event => {
-  if (!header.contains(event.target)) toggleMenu(false);
+  if (!header.contains(event.target) || event.target.closest('a[href]:not([href="#"])')) toggleMenu(false);
   const link = event.target.closest('a[href="#"]');
   if (!link) return;
   event.preventDefault();
@@ -78,9 +79,11 @@ function updateHeader() {
     else link.removeAttribute('aria-current');
   }
 }
-updateHeader();
-window.addEventListener('scroll', updateHeader, {passive: true});
-window.addEventListener('resize', updateHeader);
+if (hero) {
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, {passive: true});
+  window.addEventListener('resize', updateHeader);
+}
 
 // Ease large mouse-wheel steps. Leave touch, precision scrolling and zoom native.
 let wheelFrame = 0;
@@ -132,40 +135,6 @@ window.addEventListener('wheel', event => {
   }
 }, {passive: false});
 
-const hero = document.querySelector('.hero');
-const scenes = hero.querySelectorAll('.scenes img');
-const area = hero.querySelector('.scene-area span');
-let slide = 0;
-let start;
-let slideTimer;
-let heroVisible = true;
-function updateArea() {
-  const {area: ka, areaEn: en} = scenes[slide].dataset;
-  area.textContent = english() ? en : ka;
-}
-updateArea();
-function scheduleSlide() {
-  clearTimeout(slideTimer);
-  if (heroVisible && !document.hidden && !start) {
-    slideTimer = setTimeout(() => changeScene(1), 6000);
-  }
-}
-document.addEventListener('visibilitychange', scheduleSlide);
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting;
-    scheduleSlide();
-  }).observe(hero);
-} else {
-  scheduleSlide();
-}
-function changeScene(direction) {
-  scenes[slide].classList.remove('current');
-  slide = (slide + direction + scenes.length) % scenes.length;
-  scenes[slide].classList.add('current');
-  updateArea();
-  scheduleSlide();
-}
 function bindControls(section, move) {
   section.querySelector('.prev').addEventListener('click', () => move(-1));
   section.querySelector('.next').addEventListener('click', () => move(1));
@@ -175,26 +144,63 @@ function bindControls(section, move) {
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
 }
-bindControls(hero, changeScene);
-hero.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0 || event.target.closest('a,button')) return;
-  start = {x: event.clientX, y: event.clientY};
-  clearTimeout(slideTimer);
-  hero.setPointerCapture(event.pointerId);
-});
-hero.addEventListener('lostpointercapture', () => {
-  if (!start) return;
-  start = null;
-  scheduleSlide();
-});
-hero.addEventListener('pointerup', event => {
-  if (!start || !event.isPrimary) return;
-  const dx = event.clientX - start.x;
-  const dy = event.clientY - start.y;
-  start = null;
-  if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) changeScene(dx < 0 ? 1 : -1);
-  else scheduleSlide();
-});
+function initHero(hero) {
+  const scenes = hero.querySelectorAll('.scenes img');
+  const area = hero.querySelector('.scene-area span');
+  let slide = 0;
+  let start;
+  let slideTimer;
+  let heroVisible = true;
+  function updateArea() {
+    const {area: ka, areaEn: en} = scenes[slide].dataset;
+    area.textContent = english() ? en : ka;
+  }
+  updateArea();
+  function scheduleSlide() {
+    clearTimeout(slideTimer);
+    if (heroVisible && !document.hidden && !start) {
+      slideTimer = setTimeout(() => changeScene(1), 6000);
+    }
+  }
+  document.addEventListener('visibilitychange', scheduleSlide);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      scheduleSlide();
+    }).observe(hero);
+  } else {
+    scheduleSlide();
+  }
+  function changeScene(direction) {
+    scenes[slide].classList.remove('current');
+    slide = (slide + direction + scenes.length) % scenes.length;
+    scenes[slide].classList.add('current');
+    updateArea();
+    scheduleSlide();
+  }
+  bindControls(hero, changeScene);
+  hero.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('a,button')) return;
+    start = {x: event.clientX, y: event.clientY};
+    clearTimeout(slideTimer);
+    hero.setPointerCapture(event.pointerId);
+  });
+  hero.addEventListener('lostpointercapture', () => {
+    if (!start) return;
+    start = null;
+    scheduleSlide();
+  });
+  hero.addEventListener('pointerup', event => {
+    if (!start || !event.isPrimary) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) changeScene(dx < 0 ? 1 : -1);
+    else scheduleSlide();
+  });
+  document.addEventListener('site-language', updateArea);
+}
+if (hero) initHero(hero);
 
 function initCardSlider(rail) {
   const section = rail.closest('section');
@@ -314,7 +320,7 @@ function initCardSlider(rail) {
     wheelEnd = setTimeout(() => slideTo(Math.round(position), 340), 120);
   }, {passive: false});
 }
-initCardSlider(document.querySelector('.team-grid'));
+document.querySelectorAll('.team-grid').forEach(initCardSlider);
 
 if ('IntersectionObserver' in window) {
   const entrance = new IntersectionObserver(entries => {
@@ -328,54 +334,73 @@ if ('IntersectionObserver' in window) {
 }
 
 // Demo only. The contact details stay in the visitor's browser.
-const form = document.querySelector('form');
-const statusLine = document.getElementById('status');
-const fields = Array.from(form.querySelectorAll('input,textarea'));
-const messages = {
-  fullName: ['მიუთითეთ სახელი და გვარი.', 'Enter your full name.'],
-  phone: ['მიუთითეთ ტელეფონის ნომერი.', 'Enter a valid phone number.'],
-  email: ['მიუთითეთ სწორი ელფოსტა.', 'Enter a valid email address.'],
-  message: ['დაწერეთ შეტყობინება.', 'Enter your message.'],
-  demo: ['დემო ვერსიაა. შეტყობინება არ გაგზავნილა.', 'This is a demo. Your message has not been sent.']
-};
-function showMessage(name = '') {
-  statusLine.dataset.message = name;
-  statusLine.textContent = name ? messages[name][Number(english())] : '';
-}
-function validField(field) {
-  const text = field.value.trim();
-  if (!text || !field.validity.valid) return false;
-  if (field.name !== 'phone') return true;
-  return /^\+?[\d ()-]+$/.test(text) && /^\d{7,15}$/.test(text.replace(/\D/g, ''));
-}
-form.addEventListener('input', event => {
-  event.target.removeAttribute('aria-invalid');
-  showMessage('');
-});
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const invalid = fields.find(field => !validField(field));
-  if (invalid) {
-    invalid.setAttribute('aria-invalid', 'true');
-    invalid.focus();
+function initContactForm(form) {
+  const statusLine = document.getElementById('status');
+  const fields = Array.from(form.querySelectorAll('input,textarea'));
+  const messages = {
+    fullName: ['მიუთითეთ სახელი და გვარი.', 'Enter your full name.'],
+    phone: ['მიუთითეთ ტელეფონის ნომერი.', 'Enter a valid phone number.'],
+    email: ['მიუთითეთ სწორი ელფოსტა.', 'Enter a valid email address.'],
+    message: ['დაწერეთ შეტყობინება.', 'Enter your message.'],
+    demo: ['დემო ვერსიაა. შეტყობინება არ გაგზავნილა.', 'This is a demo. Your message has not been sent.']
+  };
+  function showMessage(name = '') {
+    statusLine.dataset.message = name;
+    statusLine.textContent = name ? messages[name][Number(english())] : '';
   }
-  showMessage(invalid ? invalid.name : 'demo');
-});
+  function validField(field) {
+    const text = field.value.trim();
+    if (!text || !field.validity.valid) return false;
+    if (field.name !== 'phone') return true;
+    return /^\+?[\d ()-]+$/.test(text) && /^\d{7,15}$/.test(text.replace(/\D/g, ''));
+  }
+  form.addEventListener('input', event => {
+    event.target.removeAttribute('aria-invalid');
+    showMessage('');
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const invalid = fields.find(field => !validField(field));
+    if (invalid) {
+      invalid.setAttribute('aria-invalid', 'true');
+      invalid.focus();
+    }
+    showMessage(invalid ? invalid.name : 'demo');
+  });
+  document.addEventListener('site-language', () => showMessage(statusLine.dataset.message));
+}
+document.querySelectorAll('#contact form').forEach(initContactForm);
 
 const languageButtons = document.querySelectorAll('.languages button');
 const copy = Array.from(document.querySelectorAll('[data-en]'), el => [el, el.textContent]);
 const labels = Array.from(document.querySelectorAll('[data-label]'), el => [el, el.getAttribute('aria-label')]);
 const initialTitle = document.title;
+const pageLinks = document.querySelectorAll('a[href*=".html"]');
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.title = english() ? document.body.dataset.titleEn || 'Selected Properties by Ekaterine' : initialTitle;
+  for (const [el, original] of copy) el.textContent = english() ? el.dataset.en : original;
+  for (const [el, original] of labels) el.setAttribute('aria-label', english() ? el.dataset.label : original);
+  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
+
+  // Keep the visitor's language across page links, including a shared article URL.
+  for (const link of pageLinks) {
+    const url = new URL(link.href);
+    if (english()) url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    link.href = url.href;
+  }
+  document.dispatchEvent(new Event('site-language'));
+  if (hero) updateHeader();
+}
 languageButtons.forEach(button => {
   button.addEventListener('click', () => {
     if (document.documentElement.lang === button.lang) return;
-    document.documentElement.lang = button.lang;
-    document.title = english() ? 'Selected Properties by Ekaterine' : initialTitle;
-    for (const [el, original] of copy) el.textContent = english() ? el.dataset.en : original;
-    for (const [el, original] of labels) el.setAttribute('aria-label', english() ? el.dataset.label : original);
-    languageButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    showMessage(statusLine.dataset.message);
-    updateArea();
-    updateHeader();
+    setLanguage(button.lang);
+    const url = new URL(location.href);
+    if (english()) url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
   });
 });
+if (new URLSearchParams(location.search).get('lang') === 'en') setLanguage('en');
