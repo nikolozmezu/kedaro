@@ -32,34 +32,36 @@ document.addEventListener('click', event => {
   if (!section) return; // The inner pages are intentionally placeholders.
   toggleMenu(false);
   section.setAttribute('tabindex', '-1');
-  if (link.matches('.hero .scroll')) {
-    scrollFromHero(section);
+  if (link.matches('.hero .scroll, .foot-end [data-go="home"]')) {
+    scrollFromArrow(section);
     return;
   }
   section.focus({preventScroll: true});
   section.scrollIntoView({behavior: 'smooth', block: 'start'});
 });
 
-// Native smooth scrolling can finish in one frame. Ease the hero arrow's
-// short trip separately and land immediately below the sticky header.
-let heroScrollFrame = 0;
-function scrollFromHero(section) {
+// Animate both arrows explicitly, since native smooth scrolling can finish in one frame.
+let arrowScrollFrame = 0;
+function scrollFromArrow(section) {
   stopPageScroll();
   const from = window.scrollY;
-  const distance = section.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  const distance = section.id === 'home'
+    ? -from
+    : section.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  const duration = Math.min(1900, Math.max(1100, Math.abs(distance) / 4));
   const started = performance.now();
   function advance(now) {
-    const progress = Math.min(1, Math.max(0, (now - started) / 1100));
+    const progress = Math.min(1, Math.max(0, (now - started) / duration));
     const eased = (1 - Math.cos(Math.PI * progress)) / 2;
     window.scrollTo({top: from + distance * eased, behavior: 'instant'});
     if (progress < 1) {
-      heroScrollFrame = requestAnimationFrame(advance);
+      arrowScrollFrame = requestAnimationFrame(advance);
     } else {
-      heroScrollFrame = 0;
+      arrowScrollFrame = 0;
       section.focus({preventScroll: true});
     }
   }
-  heroScrollFrame = requestAnimationFrame(advance);
+  arrowScrollFrame = requestAnimationFrame(advance);
 }
 
 let activeId;
@@ -91,8 +93,8 @@ function stopWheel() {
 }
 function stopPageScroll() {
   stopWheel();
-  cancelAnimationFrame(heroScrollFrame);
-  heroScrollFrame = 0;
+  cancelAnimationFrame(arrowScrollFrame);
+  arrowScrollFrame = 0;
 }
 function advanceWheel(now) {
   const elapsed = Math.max(0, now - lastFrameTime);
@@ -107,7 +109,7 @@ window.addEventListener('pointerdown', stopPageScroll, {passive: true});
 window.addEventListener('keydown', stopPageScroll);
 window.addEventListener('resize', stopWheel);
 window.addEventListener('wheel', event => {
-  if (heroScrollFrame) stopPageScroll();
+  if (arrowScrollFrame) stopPageScroll();
   const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
   if (header.classList.contains('open') ||
       !event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
