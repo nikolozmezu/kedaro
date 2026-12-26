@@ -2,10 +2,11 @@
 
 (() => {
   const params = new URLSearchParams(location.search);
-  const buttons = [...document.querySelectorAll('.topics button')];
-  const topics = new Map(buttons.map(button => [button.value, [button.textContent, button.dataset.en]]));
-  const selected = topics.has(params.get('topic')) ? params.get('topic') : 'all';
-  const archive = document.querySelector('.archive');
+  const topics = new Map([
+    ['property', ['უძრავი ქონება', 'Real estate']],
+    ['investment', ['საინვესტიციო ბაზარი', 'Investment market']],
+    ['business', ['ბიზნესი', 'Business']]
+  ]);
   const cardTemplate = document.querySelector('#story-card');
 
   // Prepare the same text pairs used by the site's KA / EN switch.
@@ -21,79 +22,21 @@
     date.textContent = story.date.split('-').reverse().join('.');
   }
 
-  function makeCard(story, featured = false) {
+  function makeCard(story) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.href = 'news.html?article=' + story.slug;
-    card.dataset.topic = story.topic;
     const img = card.querySelector('img');
     const full = 'assets/' + story.image + '.webp';
-    if (story.preview && !featured) {
+    if (story.preview) {
       const [name, width, fullWidth] = story.preview;
       img.sizes = '(max-width: 600px) 90vw, (max-width: 960px) 44vw, 32vw';
       img.srcset = 'assets/img/' + name + '.webp ' + width + 'w, ' + full + ' ' + fullWidth + 'w';
     }
     img.src = full;
-    if (featured) {
-      img.loading = 'eager';
-      img.fetchPriority = 'high';
-      card.querySelector('.button').setAttribute('aria-hidden', 'true');
-    } else {
-      card.querySelector('.button').remove();
-    }
     metadata(card, story);
     label(card.querySelector('h2'), story.title);
     label(card.querySelector('p'), story.summary);
     return card;
-  }
-
-  function showArchive() {
-    const grid = archive.querySelector('.news-grid');
-    const picker = archive.querySelector('select');
-    const count = archive.querySelector('.result-count');
-    const cards = stories.map((story, index) => makeCard(story, index === 0));
-    grid.append(...cards);
-    for (const [value, names] of topics) {
-      const option = document.createElement('option');
-      option.value = value;
-      label(option, value === 'all' ? ['ყველა თემა', 'All topics'] : names);
-      picker.append(option);
-    }
-
-    function updatePicker() {
-      archive.querySelector('.topic-picker span').textContent = picker.selectedOptions[0].textContent;
-    }
-    function filter(topic, update = true) {
-      const all = topic === 'all';
-      picker.value = topic;
-      updatePicker();
-      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === topic)));
-      cards[0].classList.toggle('lead-story', all);
-      for (const card of cards) {
-        card.hidden = !all && card.dataset.topic !== topic;
-        // Preserve the selection when the reader follows an article and comes back.
-        const url = new URL(card.href);
-        if (all) url.searchParams.delete('topic');
-        else url.searchParams.set('topic', topic);
-        card.href = url.href;
-      }
-      const total = cards.filter(card => !card.hidden).length;
-      grid.classList.toggle('pair', total === 2);
-      if (!update) return;
-      count.textContent = document.documentElement.lang === 'en' ? total + ' articles' : total + ' სტატია';
-      const url = new URL(location.href);
-      if (all) url.searchParams.delete('topic');
-      else url.searchParams.set('topic', topic);
-      history.replaceState(history.state, '', url);
-    }
-
-    buttons.forEach(button => button.addEventListener('click', () => filter(button.value)));
-    picker.addEventListener('change', () => filter(picker.value));
-    document.addEventListener('site-language', updatePicker);
-    window.addEventListener('pageshow', () => {
-      picker.value = buttons.find(button => button.getAttribute('aria-pressed') === 'true').value;
-      updatePicker();
-    });
-    filter(selected, false);
   }
 
   function showArticle(story) {
@@ -108,7 +51,7 @@
     const more = stories.filter(item => item !== story)
       .sort((a, b) => Number(b.topic === story.topic) - Number(a.topic === story.topic))
       .slice(0, 3);
-    reader.querySelector('.news-grid').append(...more.map(item => makeCard(item)));
+    reader.querySelector('.news-grid').append(...more.map(makeCard));
     document.title = story.title[0] + ' — By Ekaterine';
     document.body.dataset.titleEn = story.title[1] + ' — By Ekaterine';
     const description = document.querySelector('meta[name="description"]');
@@ -117,7 +60,7 @@
       const lang = document.documentElement.lang === 'en' ? 1 : 0;
       description.content = story.summary[lang];
       for (const [image, original] of photos) image.alt = lang ? image.dataset.altEn : original;
-      // Share the article in the reader's language, without archive filters or version tags.
+      // Share the article in the reader's language, without version tags.
       const base = location.protocol === 'file:' ? 'https://nikolozmezu.github.io/kedaro/' : location.href;
       const article = new URL('news.html', base);
       article.searchParams.set('article', story.slug);
@@ -130,11 +73,10 @@
     }
     localizeArticle();
     document.addEventListener('site-language', localizeArticle);
-    document.querySelector('#menu .active').setAttribute('aria-current', 'true');
-    archive.replaceWith(reader);
+    document.getElementById('home').append(reader);
   }
 
   const opened = stories.find(story => story.slug === params.get('article'));
   if (opened) showArticle(opened);
-  else showArchive();
+  else location.replace(params.get('lang') === 'en' ? 'index.html?lang=en#news' : 'index.html#news');
 })();

@@ -1,4 +1,4 @@
-// Archive metadata, newest first. Each body is a template in news.html. Text pairs are [Georgian, English].
+// Article metadata, newest first. Each body is a template in news.html. Text pairs are [Georgian, English].
 const stories = [
   {
     slug: 'home-value', topic: 'property', date: '2026-12-14',
