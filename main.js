@@ -375,7 +375,7 @@ const languageButtons = document.querySelectorAll('.languages button');
 const copy = Array.from(document.querySelectorAll('[data-en]'), el => [el, el.textContent]);
 const labels = Array.from(document.querySelectorAll('[data-label]'), el => [el, el.getAttribute('aria-label')]);
 const initialTitle = document.title;
-const pageLinks = document.querySelectorAll('a[href*=".html"]');
+const pageLinks = Array.from(document.querySelectorAll('a[href*=".html"]')).filter(link => link.origin === location.origin);
 function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.title = english() ? document.body.dataset.titleEn || 'Selected Properties by Ekaterine' : initialTitle;

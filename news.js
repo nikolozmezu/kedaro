@@ -96,38 +96,6 @@
     filter(selected, false);
   }
 
-  function setupCopy(button) {
-    const [action, done] = button.querySelectorAll('span');
-    let timer;
-    button.addEventListener('click', async () => {
-      const url = new URL(location.href);
-      url.searchParams.delete('topic');
-      url.searchParams.delete('v');
-      try {
-        await navigator.clipboard.writeText(url.href);
-      } catch {
-        // If clipboard access is unavailable, make the URL selectable in place.
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.readOnly = true;
-        input.className = 'article-url';
-        input.value = url.href;
-        input.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Article link' : 'სტატიის ბმული');
-        input.addEventListener('blur', () => input.replaceWith(button), {once: true});
-        button.replaceWith(input);
-        input.select();
-        return;
-      }
-      action.hidden = true;
-      done.hidden = false;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        done.hidden = true;
-        action.hidden = false;
-      }, 2200);
-    });
-  }
-
   function showArticle(story) {
     const reader = document.querySelector('#reader').content.cloneNode(true);
     label(reader.querySelector('h1'), story.title);
@@ -145,12 +113,10 @@
       write('p', paragraph);
     }
     if (selected !== 'all') {
-      for (const back of reader.querySelectorAll('.back-link')) {
-        back.href = 'news.html?topic=' + selected;
-        label(back.querySelector('span'), ['უკან დაბრუნება', 'Back to news']);
-      }
+      const back = reader.querySelector('.back-link');
+      back.href = 'news.html?topic=' + selected;
+      label(back.querySelector('span'), ['უკან დაბრუნება', 'Back to news']);
     }
-    setupCopy(reader.querySelector('.copy-link'));
     const more = stories.filter(item => item !== story)
       .sort((a, b) => Number(b.topic === story.topic) - Number(a.topic === story.topic))
       .slice(0, 3);
@@ -158,10 +124,23 @@
     document.title = story.title[0] + ' — By Ekaterine';
     document.body.dataset.titleEn = story.title[1] + ' — By Ekaterine';
     const description = document.querySelector('meta[name="description"]');
-    description.content = story.summary[0];
-    document.addEventListener('site-language', () => {
-      description.content = story.summary[document.documentElement.lang === 'en' ? 1 : 0];
-    });
+    const sharing = reader.querySelector('.article-share');
+    function updateArticleLinks() {
+      const lang = document.documentElement.lang === 'en' ? 1 : 0;
+      description.content = story.summary[lang];
+      // Share the article in the reader's language, without archive filters or version tags.
+      const base = location.protocol === 'file:' ? 'https://nikolozmezu.github.io/kedaro/' : location.href;
+      const article = new URL('news.html', base);
+      article.searchParams.set('article', story.slug);
+      if (lang) article.searchParams.set('lang', 'en');
+      const url = encodeURIComponent(article.href);
+      const message = encodeURIComponent(story.title[lang] + '\n' + article.href);
+      sharing.querySelector('[data-share="facebook"]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      sharing.querySelector('[data-share="whatsapp"]').href = 'https://wa.me/?text=' + message;
+      sharing.querySelector('[data-share="linkedin"]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+    }
+    updateArticleLinks();
+    document.addEventListener('site-language', updateArticleLinks);
     document.querySelector('#menu .active').setAttribute('aria-current', 'true');
     archive.replaceWith(reader);
   }
