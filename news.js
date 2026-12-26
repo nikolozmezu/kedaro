@@ -101,17 +101,10 @@
     label(reader.querySelector('h1'), story.title);
     metadata(reader, story);
     reader.querySelector('.reading-cover img').src = 'assets/' + story.image + '.webp';
-    const text = reader.querySelector('.prose');
-    function write(tag, pair) {
-      const el = document.createElement(tag);
-      label(el, pair);
-      text.append(el);
-    }
-    write('p', story.intro);
-    for (const [heading, paragraph] of story.sections) {
-      write('h2', heading);
-      write('p', paragraph);
-    }
+    // Only the opened article mounts its blocks, images and media players.
+    const content = document.getElementById('article-' + story.slug);
+    reader.querySelector('.prose').append(content.content.cloneNode(true));
+    const photos = Array.from(reader.querySelectorAll('[data-alt-en]'), img => [img, img.alt]);
     const more = stories.filter(item => item !== story)
       .sort((a, b) => Number(b.topic === story.topic) - Number(a.topic === story.topic))
       .slice(0, 3);
@@ -120,9 +113,10 @@
     document.body.dataset.titleEn = story.title[1] + ' — By Ekaterine';
     const description = document.querySelector('meta[name="description"]');
     const sharing = reader.querySelector('.article-share');
-    function updateArticleLinks() {
+    function localizeArticle() {
       const lang = document.documentElement.lang === 'en' ? 1 : 0;
       description.content = story.summary[lang];
+      for (const [image, original] of photos) image.alt = lang ? image.dataset.altEn : original;
       // Share the article in the reader's language, without archive filters or version tags.
       const base = location.protocol === 'file:' ? 'https://nikolozmezu.github.io/kedaro/' : location.href;
       const article = new URL('news.html', base);
@@ -134,8 +128,8 @@
       sharing.querySelector('[data-share="whatsapp"]').href = 'https://wa.me/?text=' + message;
       sharing.querySelector('[data-share="linkedin"]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
     }
-    updateArticleLinks();
-    document.addEventListener('site-language', updateArticleLinks);
+    localizeArticle();
+    document.addEventListener('site-language', localizeArticle);
     document.querySelector('#menu .active').setAttribute('aria-current', 'true');
     archive.replaceWith(reader);
   }
