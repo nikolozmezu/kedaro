@@ -547,15 +547,28 @@ footer { background: #28231f; color: var(--ivory); font-size: 14px; }
 .foot-top {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(3,auto);
-  grid-template-columns: 1.7fr 1fr 1fr 1.35fr;
-  gap: 13px 5%;
+  grid-template-rows: repeat(2,auto) minmax(44px,auto);
+  grid-template-columns: 1.7fr 1fr 1fr minmax(max-content,1.35fr) auto;
+  gap: 13px 3.5%;
   place-items: start;
   padding: clamp(54px,5.5vw,100px) 0;
 }
 .foot-top .brand { grid-row: 1/-1; width: min(100%,275px); }
 footer a { transition: color .3s; }
 footer a:hover { color: var(--gold); }
+.foot-contact {
+  grid-area: 1 / 5 / -1 / 6;
+  display: grid;
+  justify-items: start;
+  gap: 13px;
+  font-style: normal;
+}
+.foot-contact > a { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.foot-contact > a .icon { width: 18px; height: 18px; color: var(--gold); stroke-width: 1.6; }
+.foot-social { display: flex; gap: 10px; }
+.foot-social .circle { width: 44px; height: 44px; color: var(--ivory); border-color: #d4c9b770; }
+.foot-social .icon { width: 20px; height: 20px; stroke-width: 1.6; }
+.foot-social .circle:is(:hover,:focus-visible) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .foot-end {
   display: flex;
   justify-content: space-between;
@@ -580,6 +593,18 @@ footer a:hover { color: var(--gold); }
   .about .split { gap: 5%; }
 }
 
+@media (max-width: 1180px) {
+  .foot-top { grid-template-columns: 1.7fr 1fr 1fr 1.35fr; grid-template-rows: repeat(3,auto); }
+  .foot-contact {
+    grid-area: 4 / 1 / 5 / -1;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    width: 100%;
+    column-gap: 32px;
+    margin-top: 12px;
+  }
+  .foot-social { justify-self: end; }
+}
 @media (max-width: 1080px) {
   html { --top: 84px; --gap: 20px; --space: 78px; }
   .bar { display: grid; grid-template-columns: 1fr var(--logo) 1fr; width: 100%; padding-inline: 5%; --logo: 205px; }
@@ -790,6 +815,7 @@ footer a:hover { color: var(--gold); }
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
       "brand     brand"
+      "details   details"
       "about     properties"
       "team      services"
       "contracts education"
@@ -799,8 +825,16 @@ footer a:hover { color: var(--gold); }
     padding: 43px 0 26px;
     reading-flow: grid-columns;
   }
-  .foot-top .brand { grid-area: brand; width: 213px; margin-bottom: 22px; }
-  .foot-top a:not(.brand) { display: flex; align-items: center; min-height: 40px; }
+  .foot-top .brand { grid-area: brand; width: 213px; margin-bottom: 18px; }
+  .foot-contact {
+    grid-area: details;
+    grid-template-columns: 1fr auto;
+    gap: 0 10px;
+    margin: 0 0 18px;
+  }
+  .foot-social { grid-area: 1 / 2 / 3 / 3; }
+  .foot-top > a:not(.brand) { display: flex; align-items: center; min-height: 40px; }
+  .foot-contact > a { min-height: 40px; }
   .foot-top [data-go=about] { grid-area: about; }
   .foot-top [data-go=team] { grid-area: team; }
   .foot-top .contracts { grid-area: contracts; }
