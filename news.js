@@ -44,6 +44,8 @@
 
   function showArchive() {
     const archive = document.querySelector('#archive').content.cloneNode(true);
+    const initial = url.searchParams.get('topic');
+    const topic = topics.has(initial) ? initial : 'all';
     const grid = archive.querySelector('.news-grid');
     const controls = archive.querySelector('.topics');
     const picker = archive.querySelector('.topic-picker select');
@@ -60,18 +62,27 @@
     const readAction = document.querySelector('#read-action').content.firstElementChild.cloneNode(true);
     const cardSizes = 'auto, (max-width: 760px) 90vw, (max-width: 960px) 45vw, 32vw';
 
+    if (topic !== 'all') {
+      const heading = archive.querySelector('h1');
+      const names = topics.get(topic);
+      heading.dataset.topic = topic;
+      label(heading, names);
+      document.title = names[0] + ' — By Ekaterine';
+      document.body.dataset.titleEn = names[1] + ' — By Ekaterine';
+    }
+
     for (const [value, names] of topics) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.value = value;
-      label(button, names);
-      button.addEventListener('click', () => filter(value));
-      controls.append(button);
+      const link = document.createElement('a');
+      link.dataset.topic = value;
+      if (value === topic) link.setAttribute('aria-current', 'page');
+      label(link, names);
+      controls.append(link);
       const option = document.createElement('option');
       option.value = value;
       label(option, value === 'all' ? ['ყველა თემა', 'All topics'] : names);
       picker.append(option);
     }
+    picker.value = topic;
 
     function enhancePicker(select, name) {
       const menu = new Choices(select, {
@@ -116,8 +127,12 @@
       cards[0]?.card.querySelector('.story-body').append(readAction);
     }
 
-    function pageURL(number) {
+    function pageURL(number, category = topic) {
       const target = new URL(location.href);
+      if (category === 'all') target.searchParams.delete('topic');
+      else target.searchParams.set('topic', category);
+      if (sort.value === 'oldest') target.searchParams.set('sort', 'oldest');
+      else target.searchParams.delete('sort');
       if (number === 1) target.searchParams.delete('page');
       else target.searchParams.set('page', number);
       return target;
@@ -163,12 +178,9 @@
       pagination.append(pageItem(page + 1, 'next'));
     }
 
-    function filter(topic, requestedPage = 1) {
-      if (topicMenu) topicMenu.setChoiceByValue(topic);
-      else picker.value = topic;
-      for (const button of controls.children) {
-        button.setAttribute('aria-pressed', String(button.value === topic));
-      }
+    function showPage(requestedPage = 1) {
+      orderCards();
+      for (const link of controls.children) link.href = pageURL(1, link.dataset.topic).href;
       const matches = cards.filter(item => topic === 'all' || item.story.topic === topic);
       pages = Math.max(1, Math.ceil(matches.length / pageSize));
       page = Number.isInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
@@ -186,12 +198,8 @@
         image.fetchPriority = first ? 'high' : 'auto';
       }
 
-      // Keep the archive selection on back/reload, without changing the demo article link.
+      // Sorting updates the current page. A category change is a separate navigation.
       const current = pageURL(page);
-      if (topic === 'all') current.searchParams.delete('topic');
-      else current.searchParams.set('topic', topic);
-      if (sort.value === 'oldest') current.searchParams.set('sort', 'oldest');
-      else current.searchParams.delete('sort');
       if (current.href !== location.href) {
         history.replaceState(history.state, '', current);
         if (grid.isConnected) grid.animate([{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], {
@@ -201,20 +209,22 @@
       updateLabels();
     }
 
-    picker.addEventListener('change', () => filter(picker.value));
-    sort.addEventListener('change', () => {
-      orderCards();
-      filter(picker.value);
+    picker.addEventListener('change', () => location.assign(pageURL(1, picker.value).href));
+    window.addEventListener('pageshow', event => {
+      // Back/forward can restore the mobile selection made just before leaving.
+      if (event.persisted) {
+        picker.value = topic;
+        topicMenu?.setChoiceByValue(topic);
+      }
     });
+    sort.addEventListener('change', () => showPage());
     document.addEventListener('site-language', () => {
       topicMenu?.refresh();
       sortMenu?.refresh();
       updateLabels();
     });
-    const initial = url.searchParams.get('topic');
     sort.value = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
-    orderCards();
-    filter(topics.has(initial) ? initial : 'all', Number(url.searchParams.get('page')));
+    showPage(Number(url.searchParams.get('page')));
     document.querySelector('#menu [data-go="news"]').setAttribute('aria-current', 'page');
     document.getElementById('home').append(archive);
     loadMenus();

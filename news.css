@@ -119,14 +119,16 @@ html[lang=en] .related > h2 { font-size: clamp(39px,3.7vw,62px); }
 }
 html[lang=en] .archive-head h1 { font-size: clamp(50px,5vw,82px); line-height: 1.02; }
 .topics { display: flex; gap: clamp(20px,2.4vw,44px); }
-.topics button {
+.topics a {
+  display: inline-flex;
+  align-items: center;
   min-height: 46px;
   position: relative;
   font-size: clamp(14px,1.07vw,17px);
   color: var(--mute);
   transition: color .3s;
 }
-.topics button::after {
+.topics a::after {
   content: "";
   position: absolute;
   inset: auto 0 3px;
@@ -136,9 +138,9 @@ html[lang=en] .archive-head h1 { font-size: clamp(50px,5vw,82px); line-height: 1
   transform: scaleX(0);
   transition: transform .38s var(--ease);
 }
-.topics button:is(:hover,:focus-visible,[aria-pressed=true]) { color: var(--wine); }
-.topics button:is(:hover,:focus-visible,[aria-pressed=true])::after { transform: scaleX(1); }
-.topics button[aria-pressed=true] { font-weight: 500; }
+.topics a:is(:hover,:focus-visible,[aria-current]) { color: var(--wine); }
+.topics a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); }
+.topics a[aria-current] { font-weight: 500; }
 
 /* Archive topic and date menus */
 .archive-picker {
@@ -316,6 +318,14 @@ html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-
   .archive .lead-story .meta { font-size: 13px; margin-bottom: 13px; }
   .archive .lead-story p { margin: 13px 0 21px; }
 }
+@media (min-width: 1241px) {
+  .archive-head { flex-wrap: nowrap; }
+  .topics { flex-shrink: 0; }
+  html[lang=ka] .archive-head h1[data-topic=investment] { font-size: min(2.65vw,46px); }
+}
+@media (max-width: 1240px) {
+  .archive-head h1[data-topic] { flex-basis: 100%; }
+}
 @media (min-width: 761px) and (max-width: 1024px) {
   .archive-head h1 { flex-basis: 100%; }
 }
@@ -325,11 +335,15 @@ html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-
   .archive .lead-story p { font-size: 14px; }
 }
 @media (max-width: 760px) {
-  .archive-head { flex-wrap: nowrap; gap: 16px 10px; padding-block: 21px; }
+  .archive-head { gap: 16px 10px; padding-block: 21px; }
   .archive-head h1 { font-size: clamp(24px,7vw,35px); flex-shrink: 0; }
   html[lang=en] .archive-head h1 { font-size: 43px; }
+  html[lang=ka] .archive-head h1[data-topic=investment] { font-size: min(6.9vw,35px); }
+  html[lang=en] .archive-head h1[data-topic=investment] { font-size: min(11.5vw,43px); }
   .topics { display: none; }
   .topic-picker { display: block; }
+  .archive-head h1[data-topic] ~ .topic-picker { --menu-offset: calc(var(--top) + 156px); }
+  .topic-picker .choices__list--dropdown { left: 0; right: auto; transform-origin: top left; }
   .archive .news-grid { grid-template-columns: minmax(0,1fr); row-gap: 40px; }
   .archive .story:not(.lead-story) h2 {
     font-size: 18px;
@@ -357,7 +371,6 @@ html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-
   }
   .archive-head h1 { grid-column: 1 / -1; }
   .topic-picker { justify-self: start; max-width: 100%; }
-  .topic-picker .choices__list--dropdown { left: 0; right: auto; transform-origin: top left; }
 }
 @media (max-width: 430px) {
   .archive-picker > select, .archive-picker .choices__inner { padding-inline: 11px 29px; }

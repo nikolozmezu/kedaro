@@ -9,10 +9,10 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=24">
-  <link rel="stylesheet" href="news.css?v=34">
+  <link rel="stylesheet" href="news.css?v=35">
   <link rel="stylesheet" href="article-blocks.css?v=26">
   <script defer src="stories.js?v=30"></script>
-  <script defer src="news.js?v=34"></script>
+  <script defer src="news.js?v=35"></script>
   <script defer src="main.js?v=19"></script>
 </head>
 <body class="news-page" data-title-en="News — By Ekaterine">
@@ -58,10 +58,10 @@
     <div class="archive wrap">
       <div class="archive-head">
         <h1 data-en="News">სიახლეები</h1>
-        <div class="topics" role="group" aria-label="თემის არჩევა" data-label="Choose a topic"></div>
+        <nav class="topics" aria-label="თემის არჩევა" data-label="Choose a topic"></nav>
         <div class="archive-picker topic-picker">
           <span id="topic-label" hidden data-en="Choose a topic">თემის არჩევა</span>
-          <select aria-labelledby="topic-label"></select>
+          <select aria-labelledby="topic-label" autocomplete="off"></select>
           <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
         </div>
         <div class="archive-picker sort-picker">
