@@ -290,6 +290,20 @@ html[lang=en] .archive-head h1 { font-size: clamp(50px,5vw,82px); line-height: 1
   row-gap: clamp(42px,4vw,68px);
 }
 .archive .story[hidden], .archive .story:not(.lead-story) .button { display: none; }
+.archive .story:not(.lead-story,[hidden]) { display: flex; flex-direction: column; }
+.lead-story .story-more, .related .story-more { display: none; }
+.archive .story-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-block: 13px 4px;
+  min-height: 0;
+  gap: 9px;
+  font-size: 13px;
+  color: #541c2bb3;
+}
+.archive .story-more .icon { width: 18px; height: 16px; }
+.archive .story:is(:hover,:focus-visible) .story-more { color: var(--wine); }
+.archive .story:focus-visible .story-more::after { transform: scaleX(1); }
 .archive .lead-story {
   display: grid;
   grid-column: 1 / -1;
