@@ -1,4 +1,4 @@
-/* Articles use the light version of the homepage masthead. */
+/* The archive and articles share the light homepage masthead. */
 .news-page .masthead.elevated { box-shadow: 0 1px 0 var(--line); }
 .news-page #home { padding-top: var(--top); outline: none; }
 .news-page h1 {
@@ -12,7 +12,7 @@
   gap: clamp(44px,4.6vw,76px) var(--gap);
 }
 .news-grid .story { min-width: 0; }
-.news-grid .story, .reading-head, .reading-cover {
+.archive .news-grid, .related .story, .reading-head, .reading-cover {
   animation: enter .72s var(--ease) both;
 }
 .news-grid .story .photo { aspect-ratio: 1.5; }
@@ -26,6 +26,7 @@
 html[lang=en] .news-grid .story h2 { font-size: clamp(28px,2.26vw,40px); line-height: 1.14; }
 .news-grid .story p { text-wrap: pretty; }
 .news-grid .story:focus-visible { outline-offset: 6px; }
+
 /* Article */
 .reading { max-width: clamp(960px,125svh,1120px); padding-top: clamp(24px,2.3vw,42px); container-type: inline-size; }
 .reading-cover { aspect-ratio: 2.14; }
@@ -98,4 +99,136 @@ html[lang=en] .related > h2 { font-size: clamp(39px,3.7vw,62px); }
   .related .news-grid { grid-template-columns: minmax(0,1fr); }
   .related .story:nth-child(3) { display: block; }
   .article-share > span { margin-right: auto; }
+}
+
+/* News archive */
+.archive { padding-bottom: var(--space); }
+.archive-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-block: clamp(36px,3.7vw,66px) clamp(30px,2.8vw,52px);
+}
+.archive-head h1 {
+  font-size: clamp(34px,3.5vw,60px);
+  line-height: 1.24;
+  letter-spacing: -.018em;
+}
+html[lang=en] .archive-head h1 { font-size: clamp(50px,5vw,82px); line-height: 1.02; }
+.topics { display: flex; gap: clamp(20px,2.4vw,44px); }
+.topics button {
+  min-height: 46px;
+  position: relative;
+  font-size: clamp(14px,1.07vw,17px);
+  color: var(--mute);
+  transition: color .3s;
+}
+.topics button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 1px;
+  background: #a27a40;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .38s var(--ease);
+}
+.topics button:is(:hover,:focus-visible,[aria-pressed=true]) { color: var(--wine); }
+.topics button:is(:hover,:focus-visible,[aria-pressed=true])::after { transform: scaleX(1); }
+.topics button[aria-pressed=true] { font-weight: 500; }
+.topic-picker { display: none; }
+.result-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.archive .news-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(28%, 270px)), 1fr));
+  row-gap: clamp(42px,4vw,68px);
+}
+.archive .story[hidden], .archive .story:not(.lead-story) .button { display: none; }
+.archive .lead-story {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 55% 45%;
+  background: var(--ivory);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.archive .lead-story .photo {
+  margin: 0;
+  aspect-ratio: auto;
+  min-height: min(31vw,510px);
+  border-radius: 0;
+}
+.archive .lead-story .story-body { align-self: center; padding: clamp(32px,4vw,68px); }
+.archive .lead-story .meta { margin-bottom: 18px; font-size: 14px; }
+.archive .lead-story h2 { font-size: clamp(25px,2.35vw,40px); line-height: 1.38; text-wrap: balance; }
+html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-height: 1.08; }
+.archive .lead-story p { font-size: clamp(15px,1.15vw,18px); margin: 18px 0 28px; }
+.archive .button { font-size: 14px; min-height: 52px; padding: 12px 24px; gap: 19px; }
+.archive .lead-story:is(:hover,:focus-visible) .button { background: var(--ink); border-color: var(--ink); }
+.archive .lead-story:is(:hover,:focus-visible) .button .icon { transform: translateX(4px); }
+@media (max-width: 1080px) {
+  .archive .lead-story { grid-template-columns: 51% 49%; }
+  .archive .lead-story .story-body { padding: 32px 3.2vw; }
+  .archive .lead-story .meta { font-size: 13px; margin-bottom: 13px; }
+  .archive .lead-story p { margin: 13px 0 21px; }
+}
+@media (max-width: 960px) {
+  .archive-head { padding-block: 31px 26px; }
+  .archive .lead-story h2 { font-size: 22px; }
+  .archive .lead-story p { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .archive-head { flex-wrap: nowrap; gap: 10px; padding-block: 21px; }
+  .archive-head h1 { font-size: clamp(24px,7vw,35px); flex-shrink: 0; }
+  html[lang=en] .archive-head h1 { font-size: 43px; }
+  .topics { display: none; }
+  .topic-picker {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    color: var(--wine);
+    font-size: clamp(13px,3.35vw,15px);
+    line-height: 1.45;
+    font-weight: 500;
+    text-align: right;
+  }
+  .topic-picker:focus-within { outline: 2px solid #ad8344; outline-offset: 3px; }
+  .topic-picker .icon { width: 17px; }
+  .topic-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .archive .lead-story { grid-template-columns: 1fr; }
+  .archive .lead-story .photo { aspect-ratio: 1.68; min-height: 0; }
+  .archive .lead-story .story-body { padding: 24px clamp(20px,5vw,34px) 27px; }
+  .archive .lead-story .meta { margin-bottom: 10px; font-size: 12px; }
+  .archive .lead-story h2 { font-size: clamp(20px,5.35vw,28px); }
+  html[lang=en] .archive .lead-story h2 { font-size: clamp(30px,8.5vw,40px); }
+  .archive .lead-story p { margin-block: 12px 20px; }
+  .archive .button { font-size: 13px; min-height: 46px; padding: 10px 20px; gap: 14px; }
+  .archive .button .icon { width: 19px; }
+}
+@media (max-width: 600px) {
+  .archive .news-grid { grid-template-columns: minmax(0,1fr); row-gap: 25px; }
+  .archive .story:not(.lead-story,[hidden]) {
+    display: grid;
+    grid-template-columns: 33% 1fr;
+    align-items: center;
+    gap: 4.5%;
+  }
+  .archive .story:not(.lead-story) .photo { margin: 0; aspect-ratio: 1.05; }
+  .archive .story:not(.lead-story) .meta { font-size: 12px; gap: 0 14px; flex-wrap: wrap; overflow: hidden; }
+  .archive .story:not(.lead-story) time { position: relative; }
+  .archive .story:not(.lead-story) time::before { position: absolute; left: -7px; }
+  .archive .story:not(.lead-story) h2 { font-size: clamp(15px,4vw,19px); }
+  html[lang=en] .archive .story:not(.lead-story) h2 { font-size: clamp(22px,6vw,29px); }
+  .archive .story:not(.lead-story) p { display: none; }
 }

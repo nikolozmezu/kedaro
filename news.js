@@ -4,17 +4,8 @@
   const url = new URL(location.href);
   const requested = url.searchParams.get('article');
   const sample = stories.find(story => story.slug === 'home-value');
-  if (!stories.some(story => story.slug === requested)) {
-    location.replace(url.searchParams.get('lang') === 'en' ? 'index.html?lang=en#news' : 'index.html#news');
-    return;
-  }
-  // Keep previously shared article links working during the single-post demo.
-  if (requested !== sample.slug) {
-    url.searchParams.set('article', sample.slug);
-    history.replaceState(history.state, '', url);
-  }
-
   const topics = new Map([
+    ['all', ['ყველა', 'All']],
     ['property', ['უძრავი ქონება', 'Real estate']],
     ['investment', ['საინვესტიციო ბაზარი', 'Investment market']],
     ['business', ['ბიზნესი', 'Business']]
@@ -49,6 +40,74 @@
     label(card.querySelector('h2'), story.title);
     label(card.querySelector('p'), story.summary);
     return card;
+  }
+
+  function showArchive() {
+    const archive = document.querySelector('#archive').content.cloneNode(true);
+    const grid = archive.querySelector('.news-grid');
+    const controls = archive.querySelector('.topics');
+    const picker = archive.querySelector('select');
+    const selection = archive.querySelector('.topic-picker span');
+    const count = archive.querySelector('.result-count');
+    const cards = stories.map(makeCard);
+    const lead = cards[0];
+    const leadImage = lead.querySelector('img');
+    lead.querySelector('.story-body').append(document.querySelector('#read-action').content.cloneNode(true));
+    grid.append(...cards);
+    const cardSizes = 'auto, (max-width: 600px) 30vw, (max-width: 960px) 45vw, 32vw';
+    for (const image of grid.querySelectorAll('img[srcset]')) image.sizes = cardSizes;
+
+    for (const [value, names] of topics) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = value;
+      label(button, names);
+      button.addEventListener('click', () => filter(value));
+      controls.append(button);
+      const option = document.createElement('option');
+      option.value = value;
+      label(option, value === 'all' ? ['ყველა თემა', 'All topics'] : names);
+      picker.append(option);
+    }
+
+    function updateLabels() {
+      selection.textContent = picker.selectedOptions[0].textContent;
+      const total = cards.filter(card => !card.hidden).length;
+      count.textContent = document.documentElement.lang === 'en' ? total + ' articles' : total + ' სტატია';
+    }
+
+    function filter(topic) {
+      picker.value = topic;
+      for (const button of controls.children) {
+        button.setAttribute('aria-pressed', String(button.value === topic));
+      }
+      cards.forEach((card, index) => {
+        card.hidden = topic !== 'all' && stories[index].topic !== topic;
+      });
+      lead.classList.toggle('lead-story', topic === 'all');
+      leadImage.sizes = topic === 'all' ? '(max-width: 760px) 90vw, 50vw' : cardSizes;
+      leadImage.loading = lead.hidden ? 'lazy' : 'eager';
+      leadImage.fetchPriority = lead.hidden ? 'auto' : 'high';
+      updateLabels();
+
+      // Keep the archive selection on back/reload, without changing the demo article link.
+      const current = new URL(location.href);
+      if (topic === 'all') current.searchParams.delete('topic');
+      else current.searchParams.set('topic', topic);
+      if (current.href !== location.href) {
+        history.replaceState(history.state, '', current);
+        if (grid.isConnected) grid.animate([{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], {
+          duration: 360, easing: 'ease-out'
+        });
+      }
+    }
+
+    picker.addEventListener('change', () => filter(picker.value));
+    document.addEventListener('site-language', updateLabels);
+    const initial = url.searchParams.get('topic');
+    filter(topics.has(initial) ? initial : 'all');
+    document.querySelector('#menu [data-go="news"]').setAttribute('aria-current', 'page');
+    document.getElementById('home').append(archive);
   }
 
   function showArticle(story) {
@@ -87,5 +146,14 @@
     document.getElementById('home').append(reader);
   }
 
-  showArticle(sample);
+  if (stories.some(story => story.slug === requested)) {
+    // Keep previously shared article links working during the single-post demo.
+    if (requested !== sample.slug) {
+      url.searchParams.set('article', sample.slug);
+      history.replaceState(history.state, '', url);
+    }
+    showArticle(sample);
+  } else {
+    showArchive();
+  }
 })();
