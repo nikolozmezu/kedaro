@@ -50,7 +50,7 @@
     const selection = archive.querySelector('.topic-picker span');
     const count = archive.querySelector('.result-count');
     const pagination = archive.querySelector('.pagination');
-    const pageSize = 3;
+    const pageSize = 12;
     let page = 1;
     let pages = 1;
     const cards = stories.map(makeCard);
@@ -127,13 +127,11 @@
       for (const button of controls.children) {
         button.setAttribute('aria-pressed', String(button.value === topic));
       }
-      // The featured story sits above the first page of regular cards.
       const matches = cards.filter((card, index) => topic === 'all' || stories[index].topic === topic);
-      const featured = topic === 'all' ? 1 : 0;
-      pages = Math.max(1, Math.ceil((matches.length - featured) / pageSize));
+      pages = Math.max(1, Math.ceil(matches.length / pageSize));
       page = Number.isInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
-      const start = page === 1 ? 0 : featured + (page - 1) * pageSize;
-      const visible = matches.slice(start, featured + page * pageSize);
+      const start = (page - 1) * pageSize;
+      const visible = matches.slice(start, start + pageSize);
       for (const card of cards) card.hidden = !visible.includes(card);
       const showLead = topic === 'all' && page === 1;
       lead.classList.toggle('lead-story', showLead);

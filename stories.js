@@ -56,5 +56,77 @@ const stories = [
       'როგორ ჩანს შესასვლელი გამვლელის თვალით და როდის იცვლება ქუჩის რიტმი?',
       'Walk past the entrance as a visitor would and see how the street changes throughout the day.'
     ]
+  },
+  {
+    slug: 'seasonal-rent', topic: 'investment', date: '2026-10-14',
+    image: 'img/house',
+    title: ['აგარაკის სეზონური გაქირავება', 'Renting out a holiday home'],
+    summary: [
+      'რას ცვლის გათბობა და ზამთარში მისასვლელი გზა კოჯრის აგარაკის შერჩევისას?',
+      'How heating and winter access affect the choice of a rental home in Kojori.'
+    ]
+  },
+  {
+    slug: 'broker-notes', topic: 'business', date: '2026-10-06',
+    image: 'img/learn',
+    title: ['ბროკერის ჩანაწერები', 'A broker’s notebook'],
+    summary: [
+      'რას ვინიშნავ დათვალიერების შემდეგ და როგორ ვიყენებ ამ ჩანაწერებს მომდევნო სახლის შესარჩევად.',
+      'What I write down after a viewing and how those notes guide the next visit.'
+    ]
+  },
+  {
+    slug: 'renovation-cost', topic: 'investment', date: '2026-09-28',
+    image: 'img/renovation',
+    title: ['ბინა რემონტით თუ სარემონტო?', 'Renovated or ready for a remodel?'],
+    summary: [
+      'როგორ შევადაროთ ორი ბინის ფასი, როცა ერთში ხვალვე შეგვიძლია გადასვლა?',
+      'How do you compare prices when only one of the two apartments is ready to move into?'
+    ]
+  },
+  {
+    slug: 'terrace-photos', topic: 'business', date: '2026-09-19',
+    image: 'img/terrace',
+    title: ['როგორ გადავიღოთ ტერასა?', 'Photographing a terrace'],
+    summary: [
+      'საიდან ჩანს ერთ კადრში ტერასის ზომაც და ქალაქის ხედიც?',
+      'Finding the angle that shows the space on the terrace as well as the view beyond it.'
+    ]
+  },
+  {
+    slug: 'parking-space', topic: 'investment', date: '2026-09-10',
+    image: 'img/city',
+    title: ['პარკინგის ფასი ვაკეში', 'The price of parking in Vake'],
+    summary: [
+      'რა უნდა გავითვალისწინოთ, როცა პარკინგის ადგილი ბინისგან ცალკე იყიდება?',
+      'What to consider when a parking space is sold separately from the apartment.'
+    ]
+  },
+  {
+    slug: 'open-house', topic: 'business', date: '2026-09-02',
+    image: 'img/villa',
+    title: ['ღია კარის დღე ლისზე', 'An open house by Lisi Lake'],
+    summary: [
+      'როგორ ვამზადებთ სახლს სტუმრებისთვის და რატომ ვიწყებთ დათვალიერებას ეზოდან.',
+      'How we prepare a house for visitors and why the tour starts in the garden.'
+    ]
+  },
+  {
+    slug: 'rental-costs', topic: 'investment', date: '2026-08-24',
+    image: 'img/investment',
+    title: ['ბინის გაქირავების ხარჯები', 'The costs of renting out an apartment'],
+    summary: [
+      'მოვლა, ავეჯის განახლება და დრო, როცა ბინა ცარიელია.',
+      'Allowing for maintenance, furniture replacement and the time between tenants.'
+    ]
+  },
+  {
+    slug: 'viewing-time', topic: 'business', date: '2026-08-15',
+    image: 'news/daylight',
+    title: ['როდის ვაჩვენოთ ბინა მყიდველს?', 'When should you schedule a viewing?'],
+    summary: [
+      'რატომ ვგეგმავთ მეორე შეხვედრას დღის სხვა მონაკვეთში.',
+      'Why we arrange the second visit at a different time of day.'
+    ]
   }
 ];
