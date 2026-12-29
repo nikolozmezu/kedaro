@@ -58,7 +58,7 @@
     const leadImage = lead.querySelector('img');
     lead.querySelector('.story-body').append(document.querySelector('#read-action').content.cloneNode(true));
     grid.append(...cards);
-    const cardSizes = 'auto, (max-width: 600px) 30vw, (max-width: 960px) 45vw, 32vw';
+    const cardSizes = 'auto, (max-width: 760px) 90vw, (max-width: 960px) 45vw, 32vw';
     for (const image of grid.querySelectorAll('img[srcset]')) image.sizes = cardSizes;
 
     for (const [value, names] of topics) {
