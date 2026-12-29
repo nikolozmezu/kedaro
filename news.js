@@ -49,6 +49,10 @@
     const picker = archive.querySelector('select');
     const selection = archive.querySelector('.topic-picker span');
     const count = archive.querySelector('.result-count');
+    const pagination = archive.querySelector('.pagination');
+    const pageSize = 3;
+    let page = 1;
+    let pages = 1;
     const cards = stories.map(makeCard);
     const lead = cards[0];
     const leadImage = lead.querySelector('img');
@@ -70,28 +74,75 @@
       picker.append(option);
     }
 
+    function pageURL(number) {
+      const target = new URL(location.href);
+      if (number === 1) target.searchParams.delete('page');
+      else target.searchParams.set('page', number);
+      return target;
+    }
+
+    function pageItem(number, direction) {
+      const en = document.documentElement.lang === 'en';
+      const current = number === page;
+      const disabled = number < 1 || number > pages;
+      const item = document.createElement(current || disabled ? 'span' : 'a');
+      if (current) item.setAttribute('aria-current', 'page');
+      else if (disabled) item.setAttribute('aria-disabled', 'true');
+      else {
+        const target = pageURL(number);
+        if (en) target.searchParams.set('lang', 'en');
+        else target.searchParams.delete('lang');
+        item.href = target.href;
+      }
+      if (direction) {
+        const previous = direction === 'prev';
+        item.className = 'circle ' + direction;
+        if (!disabled) item.rel = direction;
+        item.setAttribute('aria-label', previous
+          ? (en ? 'Previous page' : 'წინა გვერდი')
+          : (en ? 'Next page' : 'შემდეგი გვერდი'));
+        item.append(document.querySelector('#page-arrow').content.cloneNode(true));
+      } else {
+        item.className = 'page-number';
+        item.textContent = number;
+        item.setAttribute('aria-label', (en ? 'Page ' : 'გვერდი ') + number);
+      }
+      return item;
+    }
+
     function updateLabels() {
       selection.textContent = picker.selectedOptions[0].textContent;
       const total = cards.filter(card => !card.hidden).length;
       count.textContent = document.documentElement.lang === 'en' ? total + ' articles' : total + ' სტატია';
+      pagination.hidden = pages <= 1;
+      pagination.replaceChildren();
+      if (pagination.hidden) return;
+      pagination.append(pageItem(page - 1, 'prev'));
+      for (let i = 1; i <= pages; i++) pagination.append(pageItem(i));
+      pagination.append(pageItem(page + 1, 'next'));
     }
 
-    function filter(topic) {
+    function filter(topic, requestedPage = 1) {
       picker.value = topic;
       for (const button of controls.children) {
         button.setAttribute('aria-pressed', String(button.value === topic));
       }
-      cards.forEach((card, index) => {
-        card.hidden = topic !== 'all' && stories[index].topic !== topic;
-      });
-      lead.classList.toggle('lead-story', topic === 'all');
-      leadImage.sizes = topic === 'all' ? '(max-width: 760px) 90vw, 50vw' : cardSizes;
+      // The featured story sits above the first page of regular cards.
+      const matches = cards.filter((card, index) => topic === 'all' || stories[index].topic === topic);
+      const featured = topic === 'all' ? 1 : 0;
+      pages = Math.max(1, Math.ceil((matches.length - featured) / pageSize));
+      page = Number.isInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
+      const start = page === 1 ? 0 : featured + (page - 1) * pageSize;
+      const visible = matches.slice(start, featured + page * pageSize);
+      for (const card of cards) card.hidden = !visible.includes(card);
+      const showLead = topic === 'all' && page === 1;
+      lead.classList.toggle('lead-story', showLead);
+      leadImage.sizes = showLead ? '(max-width: 760px) 90vw, 50vw' : cardSizes;
       leadImage.loading = lead.hidden ? 'lazy' : 'eager';
       leadImage.fetchPriority = lead.hidden ? 'auto' : 'high';
-      updateLabels();
 
       // Keep the archive selection on back/reload, without changing the demo article link.
-      const current = new URL(location.href);
+      const current = pageURL(page);
       if (topic === 'all') current.searchParams.delete('topic');
       else current.searchParams.set('topic', topic);
       if (current.href !== location.href) {
@@ -100,12 +151,13 @@
           duration: 360, easing: 'ease-out'
         });
       }
+      updateLabels();
     }
 
     picker.addEventListener('change', () => filter(picker.value));
     document.addEventListener('site-language', updateLabels);
     const initial = url.searchParams.get('topic');
-    filter(topics.has(initial) ? initial : 'all');
+    filter(topics.has(initial) ? initial : 'all', Number(url.searchParams.get('page')));
     document.querySelector('#menu [data-go="news"]').setAttribute('aria-current', 'page');
     document.getElementById('home').append(archive);
   }

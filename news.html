@@ -9,10 +9,10 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=24">
-  <link rel="stylesheet" href="news.css?v=28">
+  <link rel="stylesheet" href="news.css?v=29">
   <link rel="stylesheet" href="article-blocks.css?v=26">
   <script defer src="stories.js?v=21"></script>
-  <script defer src="news.js?v=28"></script>
+  <script defer src="news.js?v=29"></script>
   <script defer src="main.js?v=19"></script>
 </head>
 <body class="news-page" data-title-en="News — By Ekaterine">
@@ -66,8 +66,12 @@
         </div>
       </div>
       <div class="news-grid"></div>
+      <nav class="pagination" aria-label="სიახლეების გვერდები" data-label="News pages" hidden></nav>
       <span class="result-count" role="status"></span>
     </div>
+  </template>
+  <template id="page-arrow">
+    <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
   </template>
   <template id="read-action">
     <span class="button wine" aria-hidden="true"><span data-en="Read article">სტატიის წაკითხვა</span><svg class="icon"><use href="#arrow"/></svg></span>
