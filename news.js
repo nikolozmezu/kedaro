@@ -50,7 +50,7 @@
     const selection = archive.querySelector('.topic-picker span');
     const count = archive.querySelector('.result-count');
     const pagination = archive.querySelector('.pagination');
-    const pageSize = 12;
+    const pageSize = 13;
     let page = 1;
     let pages = 1;
     const cards = stories.map(makeCard);
