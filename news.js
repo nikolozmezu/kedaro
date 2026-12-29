@@ -46,21 +46,19 @@
     const archive = document.querySelector('#archive').content.cloneNode(true);
     const grid = archive.querySelector('.news-grid');
     const controls = archive.querySelector('.topics');
-    const picker = archive.querySelector('select');
+    const picker = archive.querySelector('.topic-picker select');
+    const sort = archive.querySelector('.sort-picker select');
     const mobile = matchMedia('(max-width: 760px)');
     const count = archive.querySelector('.result-count');
     const pagination = archive.querySelector('.pagination');
     const pageSize = 13;
     let topicMenu;
+    let sortMenu;
     let page = 1;
     let pages = 1;
-    const cards = stories.map(makeCard);
-    const lead = cards[0];
-    const leadImage = lead.querySelector('img');
-    lead.querySelector('.story-body').append(document.querySelector('#read-action').content.cloneNode(true));
-    grid.append(...cards);
+    const cards = stories.map(story => ({ story, card: makeCard(story) }));
+    const readAction = document.querySelector('#read-action').content.firstElementChild.cloneNode(true);
     const cardSizes = 'auto, (max-width: 760px) 90vw, (max-width: 960px) 45vw, 32vw';
-    for (const image of grid.querySelectorAll('img[srcset]')) image.sizes = cardSizes;
 
     for (const [value, names] of topics) {
       const button = document.createElement('button');
@@ -75,30 +73,47 @@
       picker.append(option);
     }
 
-    // Keep the native select usable while the phone-only dropdown loads.
-    function enhancePicker() {
+    function enhancePicker(select, name) {
+      const menu = new Choices(select, {
+        labelId: name + '-label ' + name + '-value',
+        searchEnabled: false,
+        shouldSort: false,
+        itemSelectText: '',
+        position: 'bottom'
+      });
+      // Expose one labelled combobox and its list, without a duplicate selected option.
+      const { containerOuter, itemList, choiceList } = menu;
+      itemList.element.id = name + '-value';
+      itemList.element.setAttribute('aria-hidden', 'true');
+      choiceList.element.id = name + '-options';
+      choiceList.element.setAttribute('aria-labelledby', name + '-label');
+      containerOuter.element.setAttribute('role', 'combobox');
+      containerOuter.element.setAttribute('aria-haspopup', 'listbox');
+      containerOuter.element.setAttribute('aria-controls', choiceList.element.id);
+      return menu;
+    }
+
+    // Both native selects stay usable while the archive loads its dropdowns.
+    function loadMenus() {
       const script = document.createElement('script');
       script.src = 'assets/vendor/choices-11.2.4/choices.search-prefix.min.js';
       script.onload = () => {
-        topicMenu = new Choices(picker, {
-          labelId: 'topic-label topic-value',
-          searchEnabled: false,
-          shouldSort: false,
-          itemSelectText: '',
-          position: 'bottom'
+        topicMenu = enhancePicker(picker, 'topic');
+        sortMenu = enhancePicker(sort, 'sort');
+        mobile.addEventListener('change', () => {
+          topicMenu.hideDropdown();
+          sortMenu.hideDropdown();
         });
-        // Expose one labelled combobox and its list, without a duplicate selected option.
-        const { containerOuter, itemList, choiceList } = topicMenu;
-        itemList.element.id = 'topic-value';
-        itemList.element.setAttribute('aria-hidden', 'true');
-        choiceList.element.id = 'topic-options';
-        choiceList.element.setAttribute('aria-labelledby', 'topic-label');
-        containerOuter.element.setAttribute('role', 'combobox');
-        containerOuter.element.setAttribute('aria-haspopup', 'listbox');
-        containerOuter.element.setAttribute('aria-controls', choiceList.element.id);
-        mobile.addEventListener('change', () => topicMenu.hideDropdown());
       };
       document.head.append(script);
+    }
+
+    // ISO dates sort chronologically. Move the existing cards so translations stay attached.
+    function orderCards() {
+      const direction = sort.value === 'oldest' ? 1 : -1;
+      cards.sort((a, b) => direction * a.story.date.localeCompare(b.story.date));
+      grid.append(...cards.map(item => item.card));
+      cards[0]?.card.querySelector('.story-body').append(readAction);
     }
 
     function pageURL(number) {
@@ -138,7 +153,7 @@
     }
 
     function updateLabels() {
-      const total = cards.filter(card => !card.hidden).length;
+      const total = cards.filter(item => !item.card.hidden).length;
       count.textContent = document.documentElement.lang === 'en' ? total + ' articles' : total + ' სტატია';
       pagination.hidden = pages <= 1;
       pagination.replaceChildren();
@@ -154,22 +169,29 @@
       for (const button of controls.children) {
         button.setAttribute('aria-pressed', String(button.value === topic));
       }
-      const matches = cards.filter((card, index) => topic === 'all' || stories[index].topic === topic);
+      const matches = cards.filter(item => topic === 'all' || item.story.topic === topic);
       pages = Math.max(1, Math.ceil(matches.length / pageSize));
       page = Number.isInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
       const start = (page - 1) * pageSize;
       const visible = matches.slice(start, start + pageSize);
-      for (const card of cards) card.hidden = !visible.includes(card);
-      const showLead = topic === 'all' && page === 1;
-      lead.classList.toggle('lead-story', showLead);
-      leadImage.sizes = showLead ? '(max-width: 760px) 90vw, 50vw' : cardSizes;
-      leadImage.loading = lead.hidden ? 'lazy' : 'eager';
-      leadImage.fetchPriority = lead.hidden ? 'auto' : 'high';
+      for (const item of cards) {
+        const { card } = item;
+        const first = item === visible[0];
+        const featured = first && topic === 'all' && page === 1;
+        card.hidden = !visible.includes(item);
+        card.classList.toggle('lead-story', featured);
+        const image = card.querySelector('img');
+        if (image.srcset) image.sizes = featured ? '(max-width: 760px) 90vw, 50vw' : cardSizes;
+        image.loading = first ? 'eager' : 'lazy';
+        image.fetchPriority = first ? 'high' : 'auto';
+      }
 
       // Keep the archive selection on back/reload, without changing the demo article link.
       const current = pageURL(page);
       if (topic === 'all') current.searchParams.delete('topic');
       else current.searchParams.set('topic', topic);
+      if (sort.value === 'oldest') current.searchParams.set('sort', 'oldest');
+      else current.searchParams.delete('sort');
       if (current.href !== location.href) {
         history.replaceState(history.state, '', current);
         if (grid.isConnected) grid.animate([{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], {
@@ -180,16 +202,22 @@
     }
 
     picker.addEventListener('change', () => filter(picker.value));
+    sort.addEventListener('change', () => {
+      orderCards();
+      filter(picker.value);
+    });
     document.addEventListener('site-language', () => {
       topicMenu?.refresh();
+      sortMenu?.refresh();
       updateLabels();
     });
     const initial = url.searchParams.get('topic');
+    sort.value = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
+    orderCards();
     filter(topics.has(initial) ? initial : 'all', Number(url.searchParams.get('page')));
     document.querySelector('#menu [data-go="news"]').setAttribute('aria-current', 'page');
     document.getElementById('home').append(archive);
-    if (mobile.matches) enhancePicker();
-    else mobile.addEventListener('change', enhancePicker, { once: true });
+    loadMenus();
   }
 
   function showArticle(story) {
