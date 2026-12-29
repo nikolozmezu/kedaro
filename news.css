@@ -208,26 +208,112 @@ html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-
   .topics { display: none; }
   .topic-picker {
     position: relative;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    min-height: 44px;
+    z-index: 2;
+    display: block;
+    min-width: 0;
     color: var(--wine);
     font-size: clamp(13px,3.35vw,15px);
-    line-height: 1.45;
+    line-height: 1.4;
     font-weight: 500;
-    text-align: right;
+    -webkit-tap-highlight-color: transparent;
   }
-  .topic-picker:focus-within { outline: 2px solid #ad8344; outline-offset: 3px; }
-  .topic-picker .icon { width: 17px; }
-  .topic-picker select {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
+  .topic-picker > select, .topic-picker .choices__inner {
+    min-height: 44px;
+    display: grid;
+    align-items: center;
+    padding: 2px 33px 2px 14px;
+    border: 1px solid var(--sand);
+    border-radius: 32px;
+    background: var(--paper);
+    line-height: 1.25;
+    text-align: center;
     cursor: pointer;
-    font-size: 16px;
+    transition: background-color .28s, color .28s, border-color .28s;
+  }
+  .topic-picker > select {
+    appearance: none;
+    field-sizing: content;
+    max-width: 100%;
+    font: inherit;
+    color: inherit;
+  }
+  .topic-picker .icon {
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 8px);
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    transition: transform .32s var(--ease), color .28s;
+  }
+  .topic-picker .choices { border-radius: 32px; }
+  .topic-picker .choices:focus-visible { outline: 2px solid var(--wine); outline-offset: -2px; }
+  .topic-picker .choices.is-open .choices__inner {
+    color: var(--ivory);
+    background: var(--wine);
+    border-color: var(--wine);
+  }
+  .topic-picker .choices.is-open + .icon { transform: rotate(180deg); color: var(--ivory); }
+  .topic-picker .choices__list--dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 9px);
+    width: min(268px,90vw);
+    padding: 7px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 36px #30292424, 0 2px 6px #3029240a;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 400;
+    transform-origin: top right;
+    transform: translateY(-6px) scale(.98);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity .2s, transform .3s var(--ease), visibility 0s .2s;
+  }
+  .topic-picker .choices__list--dropdown.is-active {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .topic-picker .choices__list--dropdown > .choices__list {
+    max-height: max(98px,100svh - 174px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .topic-picker .choices__item--choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 49px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color .2s, background-color .2s;
+  }
+  .topic-picker .choices__item--choice.is-highlighted:not(.is-selected) {
+    color: var(--wine);
+    box-shadow: inset 0 0 0 1px var(--wine);
+  }
+  .topic-picker .choices__item--choice.is-selected {
+    background: var(--ivory);
+    color: var(--wine);
+    font-weight: 500;
+  }
+  .topic-picker .choices__item--choice.is-selected::after {
+    content: "";
+    width: 8px;
+    height: 14px;
+    margin: -4px 4px 0 0;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
   }
   .archive .news-grid { grid-template-columns: minmax(0,1fr); row-gap: 40px; }
   .archive .story:not(.lead-story) h2 {
@@ -247,4 +333,9 @@ html[lang=en] .archive .lead-story h2 { font-size: clamp(36px,3.5vw,58px); line-
   .archive .lead-story p { margin-block: 12px 20px; }
   .archive .button { font-size: 13px; min-height: 46px; padding: 10px 20px; gap: 14px; }
   .archive .button .icon { width: 19px; }
+}
+@media (max-width: 350px) {
+  .topic-picker { font-size: 12px; }
+  .topic-picker > select, .topic-picker .choices__inner { padding-inline: 9px 26px; }
+  .topic-picker .icon { width: 13px; right: 8px; }
 }

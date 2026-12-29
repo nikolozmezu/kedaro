@@ -47,10 +47,11 @@
     const grid = archive.querySelector('.news-grid');
     const controls = archive.querySelector('.topics');
     const picker = archive.querySelector('select');
-    const selection = archive.querySelector('.topic-picker span');
+    const mobile = matchMedia('(max-width: 760px)');
     const count = archive.querySelector('.result-count');
     const pagination = archive.querySelector('.pagination');
     const pageSize = 13;
+    let topicMenu;
     let page = 1;
     let pages = 1;
     const cards = stories.map(makeCard);
@@ -72,6 +73,32 @@
       option.value = value;
       label(option, value === 'all' ? ['ყველა თემა', 'All topics'] : names);
       picker.append(option);
+    }
+
+    // Keep the native select usable while the phone-only dropdown loads.
+    function enhancePicker() {
+      const script = document.createElement('script');
+      script.src = 'assets/vendor/choices-11.2.4/choices.search-prefix.min.js';
+      script.onload = () => {
+        topicMenu = new Choices(picker, {
+          labelId: 'topic-label topic-value',
+          searchEnabled: false,
+          shouldSort: false,
+          itemSelectText: '',
+          position: 'bottom'
+        });
+        // Expose one labelled combobox and its list, without a duplicate selected option.
+        const { containerOuter, itemList, choiceList } = topicMenu;
+        itemList.element.id = 'topic-value';
+        itemList.element.setAttribute('aria-hidden', 'true');
+        choiceList.element.id = 'topic-options';
+        choiceList.element.setAttribute('aria-labelledby', 'topic-label');
+        containerOuter.element.setAttribute('role', 'combobox');
+        containerOuter.element.setAttribute('aria-haspopup', 'listbox');
+        containerOuter.element.setAttribute('aria-controls', choiceList.element.id);
+        mobile.addEventListener('change', () => topicMenu.hideDropdown());
+      };
+      document.head.append(script);
     }
 
     function pageURL(number) {
@@ -111,7 +138,6 @@
     }
 
     function updateLabels() {
-      selection.textContent = picker.selectedOptions[0].textContent;
       const total = cards.filter(card => !card.hidden).length;
       count.textContent = document.documentElement.lang === 'en' ? total + ' articles' : total + ' სტატია';
       pagination.hidden = pages <= 1;
@@ -123,7 +149,8 @@
     }
 
     function filter(topic, requestedPage = 1) {
-      picker.value = topic;
+      if (topicMenu) topicMenu.setChoiceByValue(topic);
+      else picker.value = topic;
       for (const button of controls.children) {
         button.setAttribute('aria-pressed', String(button.value === topic));
       }
@@ -153,11 +180,16 @@
     }
 
     picker.addEventListener('change', () => filter(picker.value));
-    document.addEventListener('site-language', updateLabels);
+    document.addEventListener('site-language', () => {
+      topicMenu?.refresh();
+      updateLabels();
+    });
     const initial = url.searchParams.get('topic');
     filter(topics.has(initial) ? initial : 'all', Number(url.searchParams.get('page')));
     document.querySelector('#menu [data-go="news"]').setAttribute('aria-current', 'page');
     document.getElementById('home').append(archive);
+    if (mobile.matches) enhancePicker();
+    else mobile.addEventListener('change', enhancePicker, { once: true });
   }
 
   function showArticle(story) {
