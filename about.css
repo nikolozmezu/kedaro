@@ -1,7 +1,7 @@
 .about-page .masthead.elevated { box-shadow: 0 1px 0 var(--line); }
 .about-page #home { padding-top: var(--top); outline: none; }
 .about-page .about { padding-block: clamp(48px,5vw,88px); }
-.about-page .split { max-width: 1440px; grid-template-columns: 49% 1fr; gap: 5%; }
+.about-page .about .split { max-width: 1440px; grid-template-columns: 49% 1fr; gap: 5%; }
 .reception { aspect-ratio: 4 / 3; }
 .about-page h1 {
   color: var(--ink);
@@ -15,6 +15,9 @@
 html[lang=en] .about-page h1 { font-size: clamp(50px,5vw,82px); line-height: 1.02; }
 .about-page .about-copy .icon { width: 16px; height: 20px; }
 .about-page .about-copy .link:hover .icon { transform: translateY(3px); }
+
+.approach-copy p { text-wrap: pretty; }
+html[lang=ka] .approach-copy h2 { font-size: clamp(28px,3.1vw,51px); }
 
 /* The full list uses the same member cards as the homepage carousel. */
 .about-page .team { padding-top: clamp(48px,4.5vw,80px); }
@@ -31,7 +34,7 @@ html[lang=en] .about-page h1 { font-size: clamp(50px,5vw,82px); line-height: 1.0
   .roster { --columns: 3; }
 }
 @media (max-width: 960px) {
-  .about-page .split { grid-template-columns: 1fr; gap: 36px; max-width: 720px; }
+  .about-page .about .split { grid-template-columns: 1fr; gap: 36px; max-width: 720px; }
   .reception { aspect-ratio: 1.85; }
   .reception img { object-position: center 36%; }
   .about-page .about-copy { margin-inline: auto; }
@@ -40,6 +43,7 @@ html[lang=en] .about-page h1 { font-size: clamp(50px,5vw,82px); line-height: 1.0
   .about-page .about { padding-block: 30px 48px; }
   .about-page h1 { font-size: clamp(24px,7vw,35px); }
   html[lang=en] .about-page h1 { font-size: 43px; }
+  html[lang=ka] .approach-copy h2 { font-size: min(6.8vw,36px); }
   .roster { --columns: 2; }
 }
 @media (max-width: 560px) {
