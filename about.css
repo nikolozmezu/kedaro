@@ -16,11 +16,43 @@ html[lang=en] .about-page h1 { font-size: clamp(50px,5vw,82px); line-height: 1.0
 .about-page .about-copy .icon { width: 16px; height: 20px; }
 .about-page .about-copy .link:hover .icon { transform: translateY(3px); }
 
-.approach-copy p { text-wrap: pretty; }
+.about-page { --chapter-gap: clamp(72px,6.6vw,112px); }
+.principles { padding-block: calc(.78 * var(--chapter-gap)) var(--chapter-gap); }
+.principle-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); text-align: center; }
+.principle-list > div { padding: 0 clamp(24px,2.7vw,54px); }
+.principle-list > div + div { border-left: 1px solid var(--line); }
+.principle-list svg {
+  display: block;
+  width: clamp(48px,4vw,66px);
+  margin: 0 auto 21px;
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.principle-list .detail { stroke: #ac7d42; }
+.principle-list h3 { font-size: clamp(17px,1.48vw,25px); }
+[lang=en] .principle-list h3 { font: 400 clamp(25px,2.2vw,36px)/1.12 var(--roman); }
+.principle-list p { max-width: 380px; margin: 12px auto 0; text-wrap: balance; }
+.approach-copy p, .founder-copy p, .credentials small { text-wrap: pretty; }
+.approach-copy .button { margin-top: 30px; }
 html[lang=ka] .approach-copy h2 { font-size: clamp(28px,3.1vw,51px); }
 
+.about-page #team { padding-block: var(--chapter-gap); }
+.founder { grid-template-columns: 44% minmax(0,1fr); gap: 7%; }
+.founder-copy h2 { font-size: clamp(30px,2.95vw,50px); }
+html[lang=en] .founder-copy h2 { font-size: clamp(39px,4.05vw,64px); }
+.founder-copy .role { margin-top: 11px; color: var(--wine); font-weight: 500; }
+.founder-copy h3 { margin: clamp(24px,2.2vw,40px) 0 16px; }
+.credentials { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.credentials li { display: flex; align-items: baseline; gap: clamp(18px,2.4vw,40px); padding: 15px 0; border-top: 1px solid var(--line); }
+.credentials time { font: italic 23px/1.1 var(--roman); color: var(--wine); }
+.credentials span { font-weight: 500; }
+.credentials small { display: block; font-size: 14px; line-height: 1.6; color: var(--mute); margin-top: 3px; }
+
 /* The full list uses the same member cards as the homepage carousel. */
-.about-page .team { padding-top: clamp(48px,4.5vw,80px); }
+.about-page .team { padding-top: var(--chapter-gap); }
 .roster {
   --columns: 4;
   display: flex;
@@ -29,24 +61,90 @@ html[lang=ka] .approach-copy h2 { font-size: clamp(28px,3.1vw,51px); }
   gap: clamp(36px,3.5vw,64px) var(--gap);
 }
 .roster .member { width: calc((100% + var(--gap)) / var(--columns) - var(--gap)); }
+.roster + .roster { margin-top: clamp(36px,3.5vw,64px); }
+
+.questions { background: var(--ivory); padding-block: var(--chapter-gap); }
+.questions .split { grid-template-columns: 34% minmax(0,1fr); gap: 6%; align-items: start; }
+.questions h2 { text-wrap: balance; margin-top: 12px; }
+.questions .wp-block-post-content { --line: var(--sand); }
+.invitation {
+  display: grid;
+  align-items: end;
+  margin-block: var(--chapter-gap);
+  isolation: isolate;
+  min-height: clamp(366px,32vw,510px);
+  padding: clamp(42px,4.6vw,76px);
+}
+.invitation img { object-position: 50% 46%; z-index: -2; }
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(65deg, #1e130ff0, #241510a6 42%, #281a100a 78%);
+}
+.invitation h2 { max-width: 15em; color: white; text-wrap: balance; }
+.invitation .actions { animation: none; margin-top: 28px; }
+
+@media (min-width: 1081px) {
+  .roster.partners { --columns: 3; }
+}
 
 @media (max-width: 1080px) {
   .roster { --columns: 3; }
+  .principle-list > div { padding-inline: 16px; }
+  .principle-list p, .founder-copy p { font-size: 15px; }
+  .founder { gap: 5%; }
+  .questions .split { grid-template-columns: 36% minmax(0,1fr); gap: 4%; }
+  .questions h2 { font-size: 3.35vw; }
+  html[lang=en] .questions h2 { font-size: 4.5vw; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .roster + .roster { --columns: 2; max-width: 76%; margin-inline: auto; }
 }
 @media (max-width: 960px) {
   .about-page .about .split { grid-template-columns: 1fr; gap: 36px; max-width: 720px; }
   .reception { aspect-ratio: 1.85; }
   .reception img { object-position: center 36%; }
   .about-page .about-copy { margin-inline: auto; }
+  .founder { grid-template-columns: 40% minmax(0,1fr); gap: 4%; }
+  .founder .portrait { height: auto; aspect-ratio: .78; }
+  .founder-copy h2 { font-size: 2.95vw; }
+  html[lang=en] .founder-copy h2 { font-size: 4.1vw; }
+  .credentials li { padding-block: 11px; }
+  .credentials span { font-size: 15px; }
+  .credentials small { font-size: 13px; }
 }
 @media (max-width: 760px) {
+  .about-page { --chapter-gap: 56px; }
   .about-page .about { padding-block: 30px 48px; }
   .about-page h1 { font-size: clamp(24px,7vw,35px); }
   html[lang=en] .about-page h1 { font-size: 43px; }
   html[lang=ka] .approach-copy h2 { font-size: min(6.8vw,36px); }
+  .principles { padding-top: 35px; }
+  .principle-list { grid-template-columns: 1fr; text-align: start; gap: 26px; }
+  .principle-list > div { display: grid; grid-template-columns: 45px 1fr; column-gap: 18px; padding: 0; }
+  .principle-list > div + div { border-left: none; border-top: 1px solid var(--line); padding-top: 26px; }
+  .principle-list svg { width: 100%; grid-row: span 2; }
+  .principle-list p { max-width: none; margin-top: 7px; text-wrap: pretty; }
+  .approach-copy .button { margin-top: 24px; }
+  .founder { grid-template-columns: 1fr; gap: 30px; }
+  .founder .portrait { aspect-ratio: 1.39; }
+  .founder-copy h2 { font-size: min(6.55vw,36px); }
+  html[lang=en] .founder-copy h2 { font-size: min(8.45vw,48px); }
+  .founder-copy .role { margin-top: 7px; font-size: 14px; }
+  .credentials time { font-size: 20px; }
   .roster { --columns: 2; }
+  .questions .split { grid-template-columns: 1fr; gap: 26px; }
+  .questions h2 { font-size: clamp(24px,6.6vw,36px); text-align: center; margin: 0; }
+  html[lang=en] .questions h2 { font-size: clamp(32px,8.8vw,46px); }
+  .invitation { padding: 32px 6vw; }
+  .invitation::before { background: linear-gradient(0deg, #1e130ff5, #24151099 55%, transparent); }
+  .invitation .actions { flex-wrap: wrap; gap: 8px 24px; margin-top: 23px; }
 }
 @media (max-width: 560px) {
   .reception { aspect-ratio: 1.39; }
   .roster { --columns: 1; }
+  .invitation { min-height: 400px; }
+  .invitation .actions { flex-direction: column; align-items: start; }
 }

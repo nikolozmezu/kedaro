@@ -9,7 +9,8 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=24">
-  <link rel="stylesheet" href="about.css?v=38">
+  <link rel="stylesheet" href="article-blocks.css?v=26">
+  <link rel="stylesheet" href="about.css?v=39">
   <script defer src="main.js?v=19"></script>
 </head>
 <body class="about-page" data-title-en="About us — By Ekaterine">
@@ -63,28 +64,88 @@
       </div>
     </section>
 
+    <section class="principles wrap" aria-labelledby="principles-title">
+      <div class="section-head central reveal">
+        <h2 id="principles-title" data-en="Our principles">ჩვენი პრინციპები</h2>
+      </div>
+      <div class="principle-list">
+        <div class="reveal">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M12 53V27a20 20 0 0 1 40 0v26M6 53h52"/>
+            <path d="M20 53V27a12 12 0 0 1 24 0v26M32 15v38M20 29h24"/>
+            <path class="detail" d="M32 15v14m-9-10 9 10 9-10M26 59h12"/>
+          </svg>
+          <h3 data-en="Transparency">გამჭვირვალობა</h3>
+          <p data-en="We clarify what the price includes, what stays in the home and what you may need to pay for separately.">ერთად ვარკვევთ, რა შედის ფასში, რა რჩება ბინაში და რისთვის დაგჭირდებათ დამატებითი თანხა.</p>
+        </div>
+        <div class="reveal">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M6 28 28 9l22 19M12 23v30h12M44 23v4M21 53V34h9"/>
+            <circle cx="28" cy="24" r="3"/>
+            <circle class="detail" cx="42" cy="42" r="12"/>
+            <path class="detail" d="m51 51 8 8M36 42l4 4 8-9"/>
+          </svg>
+          <h3 data-en="Local expertise">ბაზრის ცოდნა</h3>
+          <p data-en="Prices can vary even on the same street. We consider the building’s condition, the floor and the view.">ერთ ქუჩაზეც კი ბინების ფასი განსხვავდება. შეფასებისას ვითვალისწინებთ კორპუსის მდგომარეობას, სართულსა და ხედს.</p>
+        </div>
+        <div class="reveal">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 22Q22 14 8 16v32q14-2 24 6 10-8 24-6V16q-14-2-24 6v32M3 22v31q14-2 24 3m10 0q10-5 24-3V22"/>
+            <path class="detail" d="M15 25q6 0 11 3m-11 5q6 0 11 3m12-8q5-3 11-3m-11 11q5-3 11-3M32 12V5m-7 8-4-5m18 5 4-5"/>
+          </svg>
+          <h3 data-en="Sharing knowledge">ცოდნის გაზიარება</h3>
+          <p data-en="We teach new brokers how to assess a property and negotiate by working through real examples together.">დამწყებ ბროკერებს რეალურ მაგალითებზე ვასწავლით, როგორ შეაფასონ ქონება და წარმართონ მოლაპარაკება.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="education section" aria-labelledby="approach-title">
       <div class="wrap split">
         <div class="approach-copy reveal">
           <h2 id="approach-title" data-en="How we work">როგორ ვმუშაობთ</h2>
           <p data-en="If you’re buying, we visit the homes on your shortlist together. We estimate renovation costs so you can compare the total cost of each home.">თუ სახლს ეძებთ, შერჩეულ ვარიანტებს ერთად ვათვალიერებთ და ვითვლით, რა დაგიჯდებათ თითოეული მათგანი რემონტის ჩათვლით.</p>
           <p data-en="If you’re selling, we look at similar homes in your neighbourhood to set an asking price with you. We arrange viewings and negotiate on your behalf.">თუ სახლს ყიდით, თქვენს უბანში მსგავსი სახლების ფასებს ვადარებთ და საწყის ფასს ერთად ვადგენთ. მყიდველებს სახლს ჩვენ ვაჩვენებთ და თქვენი სახელით ვაწარმოებთ მოლაპარაკებას.</p>
+          <a class="button outline" href="index.html#services"><span data-en="Our services">ჩვენი სერვისები</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="photo reveal"><img src="assets/img/vera.webp" width="1024" height="682" loading="lazy" alt=""></div>
       </div>
     </section>
 
-    <section class="team section" id="team" tabindex="-1" aria-labelledby="team-title">
-      <div class="wrap">
+    <div id="team" class="section" tabindex="-1" role="group" aria-labelledby="team-title">
+      <section class="founder wrap split" aria-labelledby="founder-title">
+        <div class="portrait photo reveal">
+          <img src="assets/img/ekaterine.webp" width="1280" height="960" loading="lazy" alt="Ekaterine Tchigladze">
+        </div>
+        <div class="founder-copy reveal">
+          <h2 id="founder-title" data-en="Ekaterine Tchigladze">ეკატერინე ჭიღლაძე</h2>
+          <p class="role" data-en="Real estate broker and appraiser">უძრავი ქონების ბროკერი და შემფასებელი</p>
+          <p data-en="As a co-founder of Kedaro Group, Ekaterine has worked with both families and investors. She brings her experience in property valuation and investment negotiations to the training of new brokers.">ეკატერინე „კედარო ჯგუფის“ თანადამფუძნებელია. ის ოჯახებთან და ინვესტორებთან მუშაობს. ქონების შეფასებისა და საინვესტიციო მოლაპარაკებების გამოცდილებას დამწყებ ბროკერებსაც უზიარებს.</p>
+          <h3 data-en="Training and qualifications">განათლება და კვალიფიკაცია</h3>
+          <ul class="credentials">
+            <li>
+              <time datetime="2022">2022</time>
+              <div><span data-en="Code of Ethics training">რეალტორთა ეთიკის კოდექსი</span>
+                <small data-en="Georgian National Association of Real Estate">საქართველოს უძრავი ქონების ეროვნული ასოციაცია</small></div>
+            </li>
+            <li>
+              <time datetime="2020">2020</time>
+              <div><span data-en="Real estate appraisal">უძრავი ქონების შეფასება</span>
+                <small data-en="Centre for Professional Development of Appraisers and Experts">შემფასებელთა და ექსპერტთა პროფესიული განვითარების ცენტრი</small></div>
+            </li>
+            <li>
+              <time datetime="2020">2020</time>
+              <div><span data-en="Pathways to Property">გზამკვლევი უძრავ ქონებაში</span>
+                <small data-en="Henley Business School, University of Reading">ჰენლის ბიზნეს სკოლა, რედინგის უნივერსიტეტი</small></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="team wrap" aria-labelledby="team-title">
         <div class="section-head central reveal">
           <h2 id="team-title" data-en="Our Team">ჩვენი გუნდი</h2>
         </div>
-        <div class="roster">
-          <a class="member reveal" href="#">
-            <div class="photo"><img src="assets/img/ekaterine.webp" loading="lazy" alt=""></div>
-            <h3><span data-en="Ekaterine Tchigladze">ეკატერინე ჭიღლაძე</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
-            <p data-en="Real estate broker">უძრავი ქონების ბროკერი</p>
-          </a>
+        <div class="roster partners">
           <a class="member reveal" href="#">
             <div class="photo"><img src="assets/img/team1.webp" loading="lazy" alt=""></div>
             <h3><span data-en="Nini Osepashvili">ნინი ოსეფაშვილი</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
@@ -100,6 +161,8 @@
             <h3><span data-en="Tea Abutidze">თეა აბუთიძე</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
             <p data-en="Co-founder">თანადამფუძნებელი</p>
           </a>
+        </div>
+        <div class="roster">
           <a class="member reveal" href="#">
             <div class="photo"><img src="assets/img/team4.webp" loading="lazy" alt=""></div>
             <h3><span data-en="Ana Namgalauri">ანა ნამგალაური</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
@@ -121,7 +184,45 @@
             <p data-en="Broker">ბროკერი</p>
           </a>
         </div>
-        <div class="center"><a class="button outline" href="index.html#contact"><span data-en="Get in touch">დაგვიკავშირდით</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </section>
+    </div>
+
+    <section class="questions section" aria-labelledby="questions-title">
+      <div class="wrap split">
+        <h2 class="reveal" id="questions-title" data-en="Frequently asked questions">ხშირად დასმული კითხვები</h2>
+        <div class="wp-block-post-content reveal">
+          <details class="wp-block-details">
+            <summary data-en="What should I tell you when I first get in touch?">რა მოგწეროთ პირველივე შეტყობინებაში?</summary>
+            <p data-en="Tell us where you’d like to live, your budget and when you hope to move. If you’re selling, start with the neighbourhood, floor area and condition of your property.">თუ სახლს ეძებთ, მოგვწერეთ სასურველი უბანი, ბიუჯეტი და როდის გეგმავთ გადასვლას. თუ ყიდით, დასაწყისისთვის საკმარისია ვიცოდეთ უბანი, ფართობი და ბინის მდგომარეობა.</p>
+          </details>
+          <details class="wp-block-details">
+            <summary data-en="Can you help if I haven’t chosen a neighbourhood?">თუ უბანი ჯერ არ შემირჩევია, როგორ დამეხმარებით?</summary>
+            <p data-en="We’ll look at the places you visit most, such as work, school or a favourite park. Then we’ll compare homes along those routes within your budget.">გავარკვევთ, სად გიწევთ ყოველდღე სიარული. სამსახურთან, სკოლასთან ან თქვენთვის საყვარელ პარკთან ახლოს რამდენიმე უბანს შევარჩევთ და იქ ბინების ფასებს შევადარებთ.</p>
+          </details>
+          <details class="wp-block-details">
+            <summary data-en="How should I prepare my home for photographs?">როგორ მოვამზადო ბინა ფოტოგადაღებისთვის?</summary>
+            <p data-en="Clear the windowsills and put away personal belongings. Let us know when the living room gets the most daylight so we can plan the shoot around it.">გაათავისუფლეთ ფანჯრებთან სივრცე და შეინახეთ პირადი ნივთები. გვითხარით, დღის რომელ მონაკვეთშია მისაღები ყველაზე ნათელი, რომ გადაღება ამ დროს დავგეგმოთ.</p>
+          </details>
+          <details class="wp-block-details">
+            <summary data-en="Can you help me find a property to rent out?">გასაქირავებლად ბინის შერჩევაშიც მეხმარებით?</summary>
+            <p data-en="Yes. We’ll compare purchase and renovation costs with estimated rental income for each property and discuss how long the flat might stand empty between tenants.">დიახ. თითოეული ბინისთვის შევაფასებთ, რა დაგიჯდებათ შეძენა და რემონტი და რა შემოსავალს შეიძლება ელოდოთ გაქირავებით. გავითვალისწინებთ იმ პერიოდსაც, როცა ბინა შესაძლოა ცარიელი დარჩეს.</p>
+          </details>
+          <details class="wp-block-details">
+            <summary data-en="Can we keep working together after the purchase?">შეძენის შემდეგაც შეგვიძლია თანამშრომლობა?</summary>
+            <p data-en="Yes. If the home needs renovating, we can help plan the budget, choose a team and coordinate the work.">დიახ. თუ ბინას რემონტი სჭირდება, დაგეხმარებით ბიუჯეტის დაგეგმვაში, ხელოსნების შერჩევასა და სამუშაოების მართვაში.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="invitation wrap photo reveal" aria-labelledby="invitation-title">
+      <img src="assets/img/terrace.webp" width="1672" height="941" loading="lazy" alt="">
+      <div>
+        <h2 id="invitation-title" data-en="Let’s talk about your plans">მოგვიყევით თქვენს გეგმებზე</h2>
+        <div class="actions">
+          <a class="button gold" href="index.html#contact"><span data-en="Get in touch">დაგვიკავშირდით</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="tel:+995593618181">+995 593 61 81 81<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
